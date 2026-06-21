@@ -1,0 +1,29 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(xcodebuild -version)",
+      "Bash(swift --version)",
+      "Bash(security find-identity *)",
+      "Bash(xcrun notarytool *)",
+      "Bash(swift build *)",
+      "Bash(screencapture -x /tmp/notch_spike_full.png)",
+      "Bash(screencapture -x -R0,0,1470,80 /tmp/notch_spike_top.png)",
+      "Read(//tmp/**)",
+      "Bash(screencapture -x -R580,0,310,50 /tmp/notch_spike_zoom.png)",
+      "Bash(command -v curl)",
+      "Bash(command -v grep)",
+      "WebSearch",
+      "WebFetch(domain:boringnotch.com)",
+      "WebFetch(domain:www.producthunt.com)",
+      "WebFetch(domain:www.macstories.net)",
+      "WebFetch(domain:getseam.app)",
+      "WebFetch(domain:github.com)",
+      "WebFetch(domain:setapp.com)",
+      "Bash(curl -s \"https://www.google.com/search?q=macbook+notch+developers+workflow+hacker+news\")",
+      "Bash(cat > *)"
+    ],
+    "additionalDirectories": [
+      "/tmp"
+    ]
+  }
+}

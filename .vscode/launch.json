@@ -1,0 +1,24 @@
+{
+  "configurations": [
+    {
+      "type": "swift",
+      "request": "launch",
+      "args": [],
+      "cwd": "${workspaceFolder:notch_pro}/Spikes/WindowLevelSpike",
+      "name": "Debug WindowLevelSpike (Spikes/WindowLevelSpike)",
+      "target": "WindowLevelSpike",
+      "configuration": "debug",
+      "preLaunchTask": "swift: Build Debug WindowLevelSpike (Spikes/WindowLevelSpike)"
+    },
+    {
+      "type": "swift",
+      "request": "launch",
+      "args": [],
+      "cwd": "${workspaceFolder:notch_pro}/Spikes/WindowLevelSpike",
+      "name": "Release WindowLevelSpike (Spikes/WindowLevelSpike)",
+      "target": "WindowLevelSpike",
+      "configuration": "release",
+      "preLaunchTask": "swift: Build Release WindowLevelSpike (Spikes/WindowLevelSpike)"
+    }
+  ]
+}
