@@ -20,7 +20,8 @@
       "WebFetch(domain:github.com)",
       "WebFetch(domain:setapp.com)",
       "Bash(curl -s \"https://www.google.com/search?q=macbook+notch+developers+workflow+hacker+news\")",
-      "Bash(cat > *)"
+      "Bash(cat > *)",
+      "Bash(xargs -I{} echo {})"
     ],
     "additionalDirectories": [
       "/tmp"

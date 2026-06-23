@@ -60,10 +60,10 @@ Research backing this decision (via two parallel research agents, all claims sou
 ## Phased roadmap for the rest of the brief (separate follow-up passes, same research rigor as this one)
 
 1. Competitor analysis + full SWOT (features, pricing, complaints, business model per competitor) — **done, see `docs/research/competitor-analysis.md`** (21 apps profiled, category patterns, SWOT, market gaps)
-2. User personas + jobs-to-be-done + feature demand ranking
-3. Product strategy: MVP / V2 / V3 scope and sequencing
-4. Full system architecture: module boundaries, state management, event/plugin/settings/analytics/licensing/update systems (deepens the module structure above)
-5. Monetization strategy: free/Pro/Team tiers, pricing model, revenue/CAC estimates
+2. User personas + jobs-to-be-done + feature demand ranking — **done, see `docs/research/user-personas.md`** (7 personas, sourced JTBD/pain points, 4-tier feature ranking)
+3. Product strategy: MVP / V2 / V3 scope and sequencing — **done, see `docs/strategy/product-strategy.md`** (AI Quick Actions = MVP centerpiece, multi-display + notifications HUD deliberately deferred to v2 pending dedicated spikes)
+4. Full system architecture: module boundaries, state management, event/plugin/settings/analytics/licensing/update systems (deepens the module structure above) — **done, see `docs/architecture/system-architecture.md`** (Sparkle for updates, TelemetryDeck+Sentry opt-in analytics, tier-based licensing to avoid NotchNook's trust failure, internal-only widget protocol)
+5. Monetization strategy: free/Pro/Team tiers, pricing model, revenue/CAC estimates — **done, see `docs/strategy/monetization-strategy.md`** ($22 one-time Pro, hybrid BYO-key→hosted-AI model, no paid acquisition — direct evidence it fails this category)
 6. Distribution strategy: direct download vs. Setapp (Mac App Store ruled out by this decision's technical constraints)
 7. Production readiness: error handling, crash reporting, telemetry, security, privacy, accessibility, localization, testing strategy
 8. Growth strategy + 90-day launch plan (viral loops, referral, Product Hunt, Reddit, SEO)
