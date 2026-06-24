@@ -2,15 +2,45 @@ import AppKit
 
 final class NotchProApp: NSObject, NSApplicationDelegate {
     private var windowController: NotchWindowController?
+    private var displayObserver: DisplayChangeObserver?
+    private let bus = EventBus.shared
+    private let appState = AppState()
+    private var eventTask: Task<Void, Never>?
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.accessory)
-        let controller = NotchWindowController(geometry: NotchGeometry.fallback)
+
+        let geometryProvider = NotchGeometryProvider()
+        let geometry = geometryProvider.currentGeometry()
+
+        appState.update(geometry: geometry)
+
+        let controller = NotchWindowController(geometry: geometry)
+        let hostView = HUDHostView(appState: appState)
+        controller.setContentView(hostView)
         controller.show()
         windowController = controller
+
+        let observer = DisplayChangeObserver(
+            bus: bus,
+            geometryProvider: geometryProvider,
+            appState: appState
+        )
+        observer.start()
+        displayObserver = observer
+
+        // React to display changes: reposition the window when geometry updates.
+        eventTask = Task { @MainActor in
+            for await event in bus.subscribe() {
+                if case .displayConfigChanged = event {
+                    controller.update(geometry: appState.notchGeometry)
+                }
+            }
+        }
     }
 
     func applicationWillTerminate(_ notification: Notification) {
+        displayObserver?.stop()
         windowController?.hide()
     }
 }
