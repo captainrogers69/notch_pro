@@ -28,7 +28,7 @@ struct NowPlayingInfo: Sendable, Equatable {
     static let empty = NowPlayingInfo(title: "", artist: "", isPlaying: false)
 }
 
-enum AIActionID: String, Sendable, Equatable {
+enum AIActionID: String, Sendable, Equatable, CaseIterable {
     case summarize
     case explain
     case fixGrammar
