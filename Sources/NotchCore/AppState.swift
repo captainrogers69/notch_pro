@@ -1,16 +1,6 @@
 import Observation
 import AppKit
 
-// Placeholder — replaced by Sources/WidgetKit/WidgetID.swift in Task 7
-enum WidgetID: String, Sendable, Equatable, Hashable, CaseIterable {
-    case media
-    case calendar
-    case fileShelf
-    case aiAction
-    case notifications
-    case liveActivity
-}
-
 enum HUDPresentation: Equatable, Sendable {
     case pill
     case expanded(WidgetID)
