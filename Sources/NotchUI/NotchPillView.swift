@@ -7,9 +7,9 @@ struct NotchPillView: View {
     private var pillWidth: CGFloat {
         switch appState.hudPresentation {
         case .pill:
-            return isHovered ? 220 : appState.notchGeometry.frame.width
+            return isHovered ? 160 : 126
         case .expanded:
-            return 360
+            return appState.notchGeometry.frame.width
         }
     }
 
@@ -18,7 +18,7 @@ struct NotchPillView: View {
         case .pill:
             return isHovered ? 36 : 32
         case .expanded:
-            return 120
+            return 32
         }
     }
 
