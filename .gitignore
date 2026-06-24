@@ -1,1 +1,10 @@
 /Spikes/WindowLevelSpike/.build/
+
+# build artifacts
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+DerivedData/
+.build/
+
+# sdd scratch/ledger
+.superpowers/sdd/
