@@ -21,10 +21,7 @@ final class DisplayChangeObserver {
             object: nil,
             queue: .main
         ) { [weak self] _ in
-            guard let self else { return }
-            Task { @MainActor in
-                self.handleDisplayChange()
-            }
+            self?.handleDisplayChange()
         }
         // Compute geometry immediately on start.
         handleDisplayChange()
