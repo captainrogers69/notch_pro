@@ -25,6 +25,8 @@
 		E97D7FC5E69BDB22D72EE420 /* NotchGeometryProviderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E90FD445A2C5BD338FE780EC /* NotchGeometryProviderTests.swift */; };
 		F04F181E28870F4A0EF1E0C4 /* DisplayChangeObserver.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9310C5E4B8EFC45DF7C5957 /* DisplayChangeObserver.swift */; };
 		F10EAB177D70E427082BE28A /* WidgetRegistryTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F6C1239ECB7DC253B1AED3B /* WidgetRegistryTests.swift */; };
+		BB22000000000001DEADBEEF /* HUDHostView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA11000000000001DEADBEEF /* HUDHostView.swift */; };
+		BB22000000000002DEADBEEF /* NotchPillView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA11000000000002DEADBEEF /* NotchPillView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -62,6 +64,8 @@
 		F6509C3E0A355D80B239A4A4 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
 		F8AA08BFCD9A8396A0B94D49 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		F9310C5E4B8EFC45DF7C5957 /* DisplayChangeObserver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DisplayChangeObserver.swift; sourceTree = "<group>"; };
+		AA11000000000001DEADBEEF /* HUDHostView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HUDHostView.swift; sourceTree = "<group>"; };
+		AA11000000000002DEADBEEF /* NotchPillView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchPillView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXGroup section */
@@ -117,6 +121,8 @@
 			isa = PBXGroup;
 			children = (
 				BBAAFC3141E4ADF045193EB6 /* .gitkeep */,
+				AA11000000000001DEADBEEF /* HUDHostView.swift */,
+				AA11000000000002DEADBEEF /* NotchPillView.swift */,
 			);
 			path = NotchUI;
 			sourceTree = "<group>";
@@ -261,6 +267,8 @@
 				C579FC540591974342CDB465 /* WidgetID.swift in Sources */,
 				13F90B53441851DB723B9524 /* WidgetRegistry.swift in Sources */,
 				A4F276EDB05C551E09D2AFA7 /* main.swift in Sources */,
+				BB22000000000001DEADBEEF /* HUDHostView.swift in Sources */,
+				BB22000000000002DEADBEEF /* NotchPillView.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
