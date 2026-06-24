@@ -1,6 +1,7 @@
 import XCTest
 @testable import NotchPro
 
+@MainActor
 final class EventBusTests: XCTestCase {
 
     func test_publish_receivedBySubscriber() async {
