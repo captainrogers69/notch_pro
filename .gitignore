@@ -1,10 +1,19 @@
-/Spikes/WindowLevelSpike/.build/
-
-# build artifacts
+# Xcode
 *.xcodeproj/xcuserdata/
 *.xcworkspace/xcuserdata/
 DerivedData/
+build/
+
+# Swift / SPM
 .build/
+.swiftpm/
+
+# macOS
+.DS_Store
+
+# Spikes build artifacts (keep sources, ignore build)
+Spikes/**/.build/
+Spikes/**/build/
 
 # sdd scratch/ledger
 .superpowers/sdd/
