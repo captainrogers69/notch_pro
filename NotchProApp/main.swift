@@ -40,6 +40,7 @@ final class NotchProApp: NSObject, NSApplicationDelegate {
     }
 
     func applicationWillTerminate(_ notification: Notification) {
+        eventTask?.cancel()
         displayObserver?.stop()
         windowController?.hide()
     }

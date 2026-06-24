@@ -1,5 +1,3 @@
-import SwiftUI
-
 protocol Widget: AnyObject, Identifiable<WidgetID> {
     var id: WidgetID { get }
     var preferredOrder: Int { get }

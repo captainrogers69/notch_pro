@@ -7,10 +7,20 @@ echo "--- Regenerating Xcode project ---"
 xcodegen generate
 
 echo "--- Building ---"
-xcodebuild -scheme NotchPro -configuration Debug build \
-    CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO \
-    | xcpretty --color || xcodebuild -scheme NotchPro -configuration Debug build \
-    CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO 2>&1 | tail -20
+if command -v xcpretty >/dev/null 2>&1; then
+    xcodebuild -scheme NotchPro -configuration Debug build \
+        CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO \
+        | xcpretty --color 2>/dev/null
+    BUILD_EXIT=${PIPESTATUS[0]}
+else
+    xcodebuild -scheme NotchPro -configuration Debug build \
+        CODE_SIGN_IDENTITY="" CODE_SIGNING_REQUIRED=NO 2>&1 | tail -20
+    BUILD_EXIT=$?
+fi
+if [ $BUILD_EXIT -ne 0 ]; then
+    echo "Build FAILED"
+    exit 1
+fi
 
 echo "--- Running tests ---"
 if command -v xcpretty >/dev/null 2>&1; then
