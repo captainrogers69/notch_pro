@@ -1,7 +1,7 @@
 import Foundation
 
 @MainActor
-final class EventBus: Sendable {
+final class EventBus {
     static let shared = EventBus()
 
     private var continuations: [UUID: AsyncStream<AppEvent>.Continuation] = [:]
@@ -14,7 +14,7 @@ final class EventBus: Sendable {
 
     func subscribe() -> AsyncStream<AppEvent> {
         let id = UUID()
-        let stream = AsyncStream<AppEvent> { continuation in
+        let stream = AsyncStream<AppEvent>(bufferingPolicy: .bufferingNewest(10)) { continuation in
             continuations[id] = continuation
             continuation.onTermination = { [weak self] _ in
                 Task { @MainActor in

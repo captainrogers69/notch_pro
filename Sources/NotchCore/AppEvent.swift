@@ -4,7 +4,7 @@ enum AppEvent: Sendable, Equatable {
     case displayConfigChanged
     case hotkeyPressed(HotkeyID)
     case nowPlayingChanged(NowPlayingInfo)
-    case aiActionRequested(actionID: AIActionID, clipboardSnapshot: String)
+    case aiActionRequested(actionID: AIActionID, clipboardSnapshot: String) // must never be logged at any level — see production-readiness.md §4.1
     case aiResultReady(actionID: AIActionID, result: AIActionResult)
     case fileDropped(FileShelfItem)
     case licenseStateChanged(LicenseState)
@@ -37,7 +37,7 @@ enum AIActionID: String, Sendable, Equatable {
 }
 
 enum AIActionResult: Sendable, Equatable {
-    case success(String)
+    case success(String) // must never be logged at any level — see production-readiness.md §4.1
     case failure(AIActionError)
 }
 
