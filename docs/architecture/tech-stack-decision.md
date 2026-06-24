@@ -64,8 +64,8 @@ Research backing this decision (via two parallel research agents, all claims sou
 3. Product strategy: MVP / V2 / V3 scope and sequencing — **done, see `docs/strategy/product-strategy.md`** (AI Quick Actions = MVP centerpiece, multi-display + notifications HUD deliberately deferred to v2 pending dedicated spikes)
 4. Full system architecture: module boundaries, state management, event/plugin/settings/analytics/licensing/update systems (deepens the module structure above) — **done, see `docs/architecture/system-architecture.md`** (Sparkle for updates, TelemetryDeck+Sentry opt-in analytics, tier-based licensing to avoid NotchNook's trust failure, internal-only widget protocol)
 5. Monetization strategy: free/Pro/Team tiers, pricing model, revenue/CAC estimates — **done, see `docs/strategy/monetization-strategy.md`** ($22 one-time Pro, hybrid BYO-key→hosted-AI model, no paid acquisition — direct evidence it fails this category)
-6. Distribution strategy: direct download vs. Setapp (Mac App Store ruled out by this decision's technical constraints)
-7. Production readiness: error handling, crash reporting, telemetry, security, privacy, accessibility, localization, testing strategy
+6. Distribution strategy: direct download vs. Setapp (Mac App Store ruled out by this decision's technical constraints) — **done, see `docs/strategy/distribution-strategy.md`** (direct-only at launch; Setapp re-evaluated at 6mo as reach-only, never as Pro-tier revenue channel — its rules forbid the licensing mechanism Pro depends on)
+7. Production readiness: error handling, crash reporting, telemetry, security, privacy, accessibility, localization, testing strategy — **done, see `docs/production/production-readiness.md`** (99.5% crash-free gate, hard idle-CPU CI gate, English-only v1, VoiceOver scoped to non-HUD surfaces, BYOK data-controller privacy clause)
 8. Growth strategy + 90-day launch plan (viral loops, referral, Product Hunt, Reddit, SEO)
 9. Engineering execution plan across Research → Architecture → Prototype → MVP → Beta → Launch, with deliverables/risks/timeline/dependencies per phase
 

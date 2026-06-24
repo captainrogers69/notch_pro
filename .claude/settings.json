@@ -21,7 +21,11 @@
       "WebFetch(domain:setapp.com)",
       "Bash(curl -s \"https://www.google.com/search?q=macbook+notch+developers+workflow+hacker+news\")",
       "Bash(cat > *)",
-      "Bash(xargs -I{} echo {})"
+      "Bash(xargs -I{} echo {})",
+      "WebFetch(domain:support.setapp.com)",
+      "WebFetch(domain:docs.setapp.com)",
+      "WebFetch(domain:thesweetbits.com)",
+      "WebFetch(domain:dev.library.kiwix.org)"
     ],
     "additionalDirectories": [
       "/tmp"
