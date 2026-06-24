@@ -5,7 +5,7 @@ final class NotchProApp: NSObject, NSApplicationDelegate {
 
     func applicationDidFinishLaunching(_ notification: Notification) {
         NSApp.setActivationPolicy(.accessory)
-        let controller = NotchWindowController()
+        let controller = NotchWindowController(geometry: NotchGeometry.fallback)
         controller.show()
         windowController = controller
     }
