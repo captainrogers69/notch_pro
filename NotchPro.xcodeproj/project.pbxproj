@@ -23,6 +23,7 @@
 		92BFE15FB2C21319FFF75C74 /* NotchGeometryProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = D509796E319B664D27774600 /* NotchGeometryProvider.swift */; };
 		A4F276EDB05C551E09D2AFA7 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6509C3E0A355D80B239A4A4 /* main.swift */; };
 		A7E363FD756F5E66C78D6A21 /* NotchWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A190B75DE55D2636639D884 /* NotchWindowController.swift */; };
+		B9A08FC29979E1A27C1DC9C7 /* SecureSettingsStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2392977A8AB5A98D564A2E67 /* SecureSettingsStoreTests.swift */; };
 		C579FC540591974342CDB465 /* WidgetID.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0847BA2FB4E20E7657541EA9 /* WidgetID.swift */; };
 		D9E69D5C072E744265D234C5 /* NotchPillView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 487DD6518B7F29417AC91EA7 /* NotchPillView.swift */; };
 		E97D7FC5E69BDB22D72EE420 /* NotchGeometryProviderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E90FD445A2C5BD338FE780EC /* NotchGeometryProviderTests.swift */; };
@@ -47,6 +48,7 @@
 		120E00FDDB830A9AC433A9BA /* HUDHostView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HUDHostView.swift; sourceTree = "<group>"; };
 		1A190B75DE55D2636639D884 /* NotchWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchWindowController.swift; sourceTree = "<group>"; };
 		1AAE6E36EBB740B602AC7E0C /* WidgetRegistry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetRegistry.swift; sourceTree = "<group>"; };
+		2392977A8AB5A98D564A2E67 /* SecureSettingsStoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecureSettingsStoreTests.swift; sourceTree = "<group>"; };
 		2D28AD36E09ADB2FCB2967BD /* EventBus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventBus.swift; sourceTree = "<group>"; };
 		3E2CC917AE860596B81BF3CF /* NotchWindowControllerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchWindowControllerTests.swift; sourceTree = "<group>"; };
 		3F6C1239ECB7DC253B1AED3B /* WidgetRegistryTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetRegistryTests.swift; sourceTree = "<group>"; };
@@ -76,6 +78,7 @@
 		0427E69B0B0ABD794603BED3 /* Tests */ = {
 			isa = PBXGroup;
 			children = (
+				942134F8972B83743201A6ED /* AIActionEngineTests */,
 				5C9A4108EE8CDD2F5A933D67 /* NotchCoreTests */,
 				6390EDCCE9C48963350D211F /* WidgetKitTests */,
 			);
@@ -129,6 +132,14 @@
 				F088F68AC7933B256F9FABF2 /* AIProviderID.swift */,
 			);
 			path = AIActionEngine;
+			sourceTree = "<group>";
+		};
+		942134F8972B83743201A6ED /* AIActionEngineTests */ = {
+			isa = PBXGroup;
+			children = (
+				2392977A8AB5A98D564A2E67 /* SecureSettingsStoreTests.swift */,
+			);
+			path = AIActionEngineTests;
 			sourceTree = "<group>";
 		};
 		9E5CB2CA4CA8B550598AC2B7 /* NotchUI */ = {
@@ -304,6 +315,7 @@
 				62E7223655C90231746DF60D /* NotchCoreTests.swift in Sources */,
 				E97D7FC5E69BDB22D72EE420 /* NotchGeometryProviderTests.swift in Sources */,
 				195162B8E6DD4E652BE1E682 /* NotchWindowControllerTests.swift in Sources */,
+				B9A08FC29979E1A27C1DC9C7 /* SecureSettingsStoreTests.swift in Sources */,
 				0422BD7C23BCA9A1D401405C /* WidgetKitTests.swift in Sources */,
 				F10EAB177D70E427082BE28A /* WidgetRegistryTests.swift in Sources */,
 			);
