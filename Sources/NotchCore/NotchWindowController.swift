@@ -1,5 +1,4 @@
 import AppKit
-import SwiftUI
 import os
 
 @MainActor
@@ -41,12 +40,7 @@ final class NotchWindowController {
 
     func update(geometry: NotchGeometry) {
         panel.setFrame(geometry.frame, display: true, animate: false)
-        // Re-assert level in case any AppKit internal reset it during setFrame.
-        // This guard is cheap (a property compare) and explicit about the invariant.
-        if panel.level != .screenSaver {
-            logger.error("panel.level was reset during update — re-asserting .screenSaver")
-            panel.level = .screenSaver
-        }
+        panel.level = .screenSaver  // re-assert unconditionally — setFrame may cause AppKit to reset level
     }
 
     func setContentView(_ view: NSView) {

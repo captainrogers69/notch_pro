@@ -75,4 +75,17 @@ final class NotchWindowControllerTests: XCTestCase {
         // Level must survive a frame update — guard against any code path that re-sets isFloatingPanel.
         XCTAssertEqual(controller.panel.level, .screenSaver)
     }
+
+    func test_updateGeometry_recoversLevelAfterDrift() {
+        let controller = NotchWindowController(
+            geometry: NotchGeometry(frame: NSRect(x: 700, y: 900, width: 200, height: 32), hasPhysicalNotch: true)
+        )
+        // Simulate AppKit drifting the level (e.g. after setFrame on some macOS versions)
+        controller.panel.level = .floating  // force drift
+        XCTAssertNotEqual(controller.panel.level, .screenSaver, "Pre-condition: level was drifted")
+
+        controller.update(geometry: NotchGeometry(frame: NSRect(x: 100, y: 800, width: 300, height: 32), hasPhysicalNotch: true))
+
+        XCTAssertEqual(controller.panel.level, .screenSaver, "update(geometry:) must recover level after drift")
+    }
 }
