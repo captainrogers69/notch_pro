@@ -54,7 +54,7 @@ final class CalendarWidget: Widget {
         let info = IOPSCopyPowerSourcesInfo().takeRetainedValue()
         let list = IOPSCopyPowerSourcesList(info).takeRetainedValue() as [AnyObject]
         guard let source = list.first else { return nil }
-        let desc = IOPSGetPowerSourceDescription(info, source as CFTypeRef).takeUnretainedValue() as! [String: Any]
+        guard let desc = IOPSGetPowerSourceDescription(info, source as CFTypeRef).takeUnretainedValue() as? [String: Any] else { return nil }
         return desc[kIOPSCurrentCapacityKey as String] as? Int
     }
 }
