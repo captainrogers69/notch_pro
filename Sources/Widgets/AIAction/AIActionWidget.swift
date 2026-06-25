@@ -52,4 +52,8 @@ final class AIActionWidget: Widget {
         subscriptionTask = nil
         state = .idle
     }
+
+    func resetToIdle() {
+        state = .idle
+    }
 }
