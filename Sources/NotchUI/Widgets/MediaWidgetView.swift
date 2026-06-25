@@ -5,7 +5,6 @@ import SwiftUI
 struct MediaWidgetView: View {
     let widget: MediaWidget
     // Local position offset for live scrubbing while playing
-    @State private var lastInfo: NowPlayingInfo = .empty
     @State private var localPosition: TimeInterval = 0
 
     var body: some View {
@@ -17,11 +16,9 @@ struct MediaWidgetView: View {
         .padding(.vertical, 10)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         .onChange(of: widget.currentInfo) { _, info in
-            lastInfo = info
             localPosition = info.playbackPosition
         }
         .onAppear {
-            lastInfo = widget.currentInfo
             localPosition = widget.currentInfo.playbackPosition
         }
         // Increment local position every second while playing
