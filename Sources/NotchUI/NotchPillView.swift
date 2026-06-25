@@ -16,7 +16,7 @@ struct NotchPillView: View {
     private var pillHeight: CGFloat {
         switch appState.hudPresentation {
         case .pill: return isHovered ? 36 : 32
-        case .expanded: return 200
+        case .expanded: return NotchWindowController.expandedContentHeight
         }
     }
 

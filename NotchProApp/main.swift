@@ -1,9 +1,12 @@
 import AppKit
+import Observation
 
+@MainActor
 final class NotchProApp: NSObject, NSApplicationDelegate {
     private var windowController: NotchWindowController?
     private var displayObserver: DisplayChangeObserver?
     private var aiEngine: AIActionEngine?
+    private var nowPlayingMonitor: NowPlayingMonitor?
     private let bus = EventBus.shared
     private let appState = AppState()
     private var eventTask: Task<Void, Never>?
@@ -13,8 +16,25 @@ final class NotchProApp: NSObject, NSApplicationDelegate {
 
         let geometryProvider = NotchGeometryProvider()
         let geometry = geometryProvider.currentGeometry()
-
         appState.update(geometry: geometry)
+
+        // Create widget models and wire into AppState for SwiftUI observation
+        let mediaWidget = MediaWidget(bus: bus)
+        let calendarWidget = CalendarWidget()
+        let fileShelfWidget = FileShelfWidget(bus: bus)
+        let aiActionWidget = AIActionWidget(bus: bus)
+
+        appState.mediaWidget = mediaWidget
+        appState.calendarWidget = calendarWidget
+        appState.fileShelfWidget = fileShelfWidget
+        appState.aiActionWidget = aiActionWidget
+
+        // Register widgets (calls activate() on each)
+        let registry = WidgetRegistry.shared
+        registry.register(mediaWidget)
+        registry.register(calendarWidget)
+        registry.register(fileShelfWidget)
+        registry.register(aiActionWidget)
 
         let controller = NotchWindowController(geometry: geometry)
         let hostView = HUDHostView(appState: appState)
@@ -34,7 +54,10 @@ final class NotchProApp: NSObject, NSApplicationDelegate {
         engine.start()
         aiEngine = engine
 
-        // React to display changes: reposition the window when geometry updates.
+        let monitor = NowPlayingMonitor(bus: bus)
+        monitor.start()
+        nowPlayingMonitor = monitor
+
         eventTask = Task { @MainActor in
             for await event in bus.subscribe() {
                 if case .displayConfigChanged = event {
@@ -42,12 +65,39 @@ final class NotchProApp: NSObject, NSApplicationDelegate {
                 }
             }
         }
+
+        // Observe hudPresentation changes to resize the panel
+        observePresentation(controller: controller)
+    }
+
+    private func observePresentation(controller: NotchWindowController) {
+        withObservationTracking {
+            _ = appState.hudPresentation
+        } onChange: { [weak self, weak controller] in
+            Task { @MainActor [weak self, weak controller] in
+                guard let self, let controller else { return }
+                switch self.appState.hudPresentation {
+                case .pill:
+                    controller.collapse(notchGeometry: self.appState.notchGeometry)
+                case .expanded:
+                    controller.expand(notchGeometry: self.appState.notchGeometry)
+                }
+                self.observePresentation(controller: controller)
+            }
+        }
     }
 
     func applicationWillTerminate(_ notification: Notification) {
         eventTask?.cancel()
+        nowPlayingMonitor?.stop()
         aiEngine?.stop()
         displayObserver?.stop()
+        // Unregister widgets (calls deactivate() on each)
+        let registry = WidgetRegistry.shared
+        registry.unregister(.media)
+        registry.unregister(.calendar)
+        registry.unregister(.fileShelf)
+        registry.unregister(.aiAction)
         windowController?.hide()
     }
 }

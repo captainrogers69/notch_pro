@@ -13,6 +13,12 @@ final class AppState {
     var hudPresentation: HUDPresentation = .pill
     private(set) var licenseState: LicenseState = .unlicensed
 
+    // Set by main.swift after widget creation; optional for testability
+    var mediaWidget: MediaWidget?
+    var calendarWidget: CalendarWidget?
+    var fileShelfWidget: FileShelfWidget?
+    var aiActionWidget: AIActionWidget?
+
     func update(geometry: NotchGeometry) {
         notchGeometry = geometry
     }

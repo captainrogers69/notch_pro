@@ -3,6 +3,8 @@ import os
 
 @MainActor
 final class NotchWindowController {
+    static let expandedContentHeight: CGFloat = 200
+
     private(set) var panel: NSPanel
     private let logger = Logger(subsystem: "com.notchpro.app", category: "notchWindowController")
 
@@ -45,5 +47,18 @@ final class NotchWindowController {
 
     func setContentView(_ view: NSView) {
         panel.contentView = view
+    }
+
+    func expand(notchGeometry: NotchGeometry) {
+        var frame = notchGeometry.frame
+        frame.origin.y -= Self.expandedContentHeight
+        frame.size.height += Self.expandedContentHeight
+        panel.setFrame(frame, display: true, animate: true)
+        panel.level = .screenSaver
+    }
+
+    func collapse(notchGeometry: NotchGeometry) {
+        panel.setFrame(notchGeometry.frame, display: true, animate: true)
+        panel.level = .screenSaver
     }
 }

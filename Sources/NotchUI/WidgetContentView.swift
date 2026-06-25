@@ -15,13 +15,29 @@ struct WidgetContentView: View {
     private func expandedContent(for id: WidgetID) -> some View {
         switch id {
         case .media:
-            Text("♫").font(.system(size: 11)).foregroundColor(.white.opacity(0.7))
+            if let widget = appState.mediaWidget {
+                MediaWidgetView(widget: widget)
+            } else {
+                EmptyView()
+            }
         case .calendar:
-            Text("📅").font(.system(size: 11)).foregroundColor(.white.opacity(0.7))
+            if let widget = appState.calendarWidget {
+                CalendarWidgetView(widget: widget)
+            } else {
+                EmptyView()
+            }
         case .fileShelf:
-            Text("📁").font(.system(size: 11)).foregroundColor(.white.opacity(0.7))
+            if let widget = appState.fileShelfWidget {
+                FileShelfWidgetView(widget: widget)
+            } else {
+                EmptyView()
+            }
         case .aiAction:
-            Text("✦").font(.system(size: 11)).foregroundColor(.white.opacity(0.7))
+            if let widget = appState.aiActionWidget {
+                AIActionWidgetView(widget: widget)
+            } else {
+                EmptyView()
+            }
         case .notifications, .liveActivity:
             EmptyView()
         }
