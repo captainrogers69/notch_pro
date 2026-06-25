@@ -73,4 +73,23 @@ final class MediaWidgetTests: XCTestCase {
         let b = NowPlayingInfo(title: "T", artist: "A", isPlaying: true, artworkData: Data([0x02]))
         XCTAssertNotEqual(a, b)
     }
+
+    func test_nowPlayingInfo_playbackPositionAndDuration_defaultToZero() {
+        let info = NowPlayingInfo(title: "T", artist: "A", isPlaying: true)
+        XCTAssertEqual(info.playbackPosition, 0)
+        XCTAssertEqual(info.duration, 0)
+        XCTAssertNil(info.sourceApp)
+    }
+
+    func test_nowPlayingInfo_withPlaybackData_equality() {
+        let a = NowPlayingInfo(title: "T", artist: "A", isPlaying: true, playbackPosition: 30, duration: 180, sourceApp: "com.spotify.client")
+        let b = NowPlayingInfo(title: "T", artist: "A", isPlaying: true, playbackPosition: 30, duration: 180, sourceApp: "com.spotify.client")
+        XCTAssertEqual(a, b)
+    }
+
+    func test_nowPlayingInfo_differentPlaybackPosition_notEqual() {
+        let a = NowPlayingInfo(title: "T", artist: "A", isPlaying: true, playbackPosition: 30, duration: 180)
+        let b = NowPlayingInfo(title: "T", artist: "A", isPlaying: true, playbackPosition: 60, duration: 180)
+        XCTAssertNotEqual(a, b)
+    }
 }

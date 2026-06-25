@@ -7,7 +7,6 @@ final class NowPlayingMonitor {
     private var observerMusic: NSObjectProtocol?
     private var observerSpotify: NSObjectProtocol?
 
-    // MediaRemote — loaded once, nil if framework unavailable
     private typealias MRGetNowPlayingInfoFn = @convention(c) (DispatchQueue, @escaping ([String: Any]?) -> Void) -> Void
     private var mrGetNowPlayingInfo: MRGetNowPlayingInfoFn?
 
@@ -15,8 +14,6 @@ final class NowPlayingMonitor {
         self.bus = bus
         loadMediaRemote()
     }
-
-    // MARK: - MediaRemote Dynamic Load
 
     private func loadMediaRemote() {
         guard let bundle = CFBundleCreate(
@@ -27,14 +24,9 @@ final class NowPlayingMonitor {
         mrGetNowPlayingInfo = unsafeBitCast(ptr, to: MRGetNowPlayingInfoFn.self)
     }
 
-    // MARK: - Start / Stop
-
     func start() {
         guard observerMusic == nil else { return }
-
-        // Query current state immediately — fixes "Not Playing on launch"
         queryCurrentState()
-
         let nc = DistributedNotificationCenter.default()
 
         observerMusic = nc.addObserver(
@@ -42,9 +34,7 @@ final class NowPlayingMonitor {
             object: nil,
             queue: .main
         ) { [weak self] notification in
-            Task { @MainActor [weak self] in
-                self?.handleAppleMusicNotification(notification)
-            }
+            Task { @MainActor [weak self] in self?.handleAppleMusicNotification(notification) }
         }
 
         observerSpotify = nc.addObserver(
@@ -52,9 +42,7 @@ final class NowPlayingMonitor {
             object: nil,
             queue: .main
         ) { [weak self] notification in
-            Task { @MainActor [weak self] in
-                self?.handleSpotifyNotification(notification)
-            }
+            Task { @MainActor [weak self] in self?.handleSpotifyNotification(notification) }
         }
     }
 
@@ -66,8 +54,6 @@ final class NowPlayingMonitor {
         observerSpotify = nil
     }
 
-    // MARK: - MediaRemote Initial Query
-
     private func queryCurrentState() {
         guard let getInfo = mrGetNowPlayingInfo else { return }
         getInfo(DispatchQueue.main) { [weak self] info in
@@ -75,45 +61,46 @@ final class NowPlayingMonitor {
                 guard let self, let info else { return }
                 let title = info["kMRMediaRemoteNowPlayingInfoTitle"] as? String ?? ""
                 guard !title.isEmpty else { return }
-                let artist = info["kMRMediaRemoteNowPlayingInfoArtist"] as? String ?? ""
-                let rate = info["kMRMediaRemoteNowPlayingInfoPlaybackRate"] as? Double ?? 0
-                let artworkData = info["kMRMediaRemoteNowPlayingInfoArtworkData"] as? Data
+                let artist   = info["kMRMediaRemoteNowPlayingInfoArtist"] as? String ?? ""
+                let rate     = info["kMRMediaRemoteNowPlayingInfoPlaybackRate"] as? Double ?? 0
+                let artwork  = info["kMRMediaRemoteNowPlayingInfoArtworkData"] as? Data
+                let position = info["kMRMediaRemoteNowPlayingInfoElapsedTime"] as? TimeInterval ?? 0
+                let duration = info["kMRMediaRemoteNowPlayingInfoDuration"] as? TimeInterval ?? 0
                 self.bus.publish(.nowPlayingChanged(NowPlayingInfo(
-                    title: title,
-                    artist: artist,
-                    isPlaying: rate > 0,
-                    artworkData: artworkData
+                    title: title, artist: artist, isPlaying: rate > 0,
+                    artworkData: artwork, playbackPosition: position, duration: duration
                 )))
             }
         }
     }
 
-    // MARK: - Notification Handlers
-
     private func handleAppleMusicNotification(_ notification: Notification) {
         guard let info = notification.userInfo else { return }
-        let title = info["Name"] as? String ?? ""
-        let artist = info["Artist"] as? String ?? ""
-        let state = info["Player State"] as? String ?? ""
-        let artworkData = info["artworkData"] as? Data
+        let title    = info["Name"] as? String ?? ""
+        let artist   = info["Artist"] as? String ?? ""
+        let state    = info["Player State"] as? String ?? ""
+        let artwork  = info["artworkData"] as? Data
+        let position = info["Elapsed Time"] as? TimeInterval ?? 0
+        let duration = info["Total Time"] as? TimeInterval ?? 0
         bus.publish(.nowPlayingChanged(NowPlayingInfo(
-            title: title,
-            artist: artist,
-            isPlaying: state == "Playing",
-            artworkData: artworkData
+            title: title, artist: artist, isPlaying: state == "Playing",
+            artworkData: artwork, playbackPosition: position, duration: duration,
+            sourceApp: "com.apple.Music"
         )))
     }
 
     private func handleSpotifyNotification(_ notification: Notification) {
         guard let info = notification.userInfo else { return }
-        let title = info["Name"] as? String ?? ""
-        let artist = info["Artist"] as? String ?? ""
-        let state = info["Player State"] as? String ?? ""
+        let title    = info["Name"] as? String ?? ""
+        let artist   = info["Artist"] as? String ?? ""
+        let state    = info["Player State"] as? String ?? ""
+        // Spotify sends duration in ms, position in seconds
+        let durationMs = info["Duration"] as? Double ?? 0
+        let position   = info["Playback Position"] as? TimeInterval ?? 0
         bus.publish(.nowPlayingChanged(NowPlayingInfo(
-            title: title,
-            artist: artist,
-            isPlaying: state == "Playing",
-            artworkData: nil
+            title: title, artist: artist, isPlaying: state == "Playing",
+            artworkData: nil, playbackPosition: position, duration: durationMs / 1000,
+            sourceApp: "com.spotify.client"
         )))
     }
 }
