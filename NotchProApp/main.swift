@@ -1,3 +1,4 @@
+// NotchProApp/main.swift
 import AppKit
 import Observation
 
@@ -7,6 +8,9 @@ final class NotchProApp: NSObject, NSApplicationDelegate {
     private var displayObserver: DisplayChangeObserver?
     private var aiEngine: AIActionEngine?
     private var nowPlayingMonitor: NowPlayingMonitor?
+    private var hotkeyManager: HotkeyManager?
+    private var settingsWindowController: SettingsWindowController?
+    private var menuBarController: MenuBarController?
     private let bus = EventBus.shared
     private let appState = AppState()
     private var eventTask: Task<Void, Never>?
@@ -18,7 +22,7 @@ final class NotchProApp: NSObject, NSApplicationDelegate {
         let geometry = geometryProvider.currentGeometry()
         appState.update(geometry: geometry)
 
-        // Create widget models and wire into AppState for SwiftUI observation
+        // Widgets
         let mediaWidget = MediaWidget(bus: bus)
         let calendarWidget = CalendarWidget()
         let fileShelfWidget = FileShelfWidget(bus: bus)
@@ -29,23 +33,62 @@ final class NotchProApp: NSObject, NSApplicationDelegate {
         appState.fileShelfWidget = fileShelfWidget
         appState.aiActionWidget = aiActionWidget
 
-        // Register widgets (calls activate() on each)
         let registry = WidgetRegistry.shared
         registry.register(mediaWidget)
         registry.register(calendarWidget)
         registry.register(fileShelfWidget)
         registry.register(aiActionWidget)
 
+        // HUD window
         let controller = NotchWindowController(geometry: geometry)
         let hostView = HUDHostView(appState: appState)
         controller.setContentView(hostView)
         controller.show()
         windowController = controller
 
+        // Display change observer
+        let observer = DisplayChangeObserver(
+            bus: bus,
+            geometryProvider: geometryProvider,
+            appState: appState
+        )
+        observer.start()
+        displayObserver = observer
+
+        // AI engine
+        let engine = AIActionEngine(bus: bus, secureStore: SecureSettingsStore.shared)
+        engine.start()
+        aiEngine = engine
+
+        // Media monitor
+        let monitor = NowPlayingMonitor(bus: bus)
+        monitor.start()
+        nowPlayingMonitor = monitor
+
+        // Hotkey manager
+        let hkManager = HotkeyManager(bus: bus, appState: appState)
+        hkManager.start()
+        hotkeyManager = hkManager
+
+        // Settings
+        let settingsVM = SettingsViewModel(
+            secureStore: SecureSettingsStore.shared,
+            hotkeyManager: hkManager
+        )
+        let settingsController = SettingsWindowController(viewModel: settingsVM)
+        settingsWindowController = settingsController
+
+        // Menu bar
+        let menuBar = MenuBarController(onSettings: { [weak settingsController] in
+            settingsController?.showWindow()
+        })
+        menuBar.setup()
+        menuBarController = menuBar
+
+        // Event loop: display reconfiguration
         eventTask = Task { @MainActor in
             for await event in bus.subscribe() {
                 if case .displayConfigChanged = event {
-                    // Preserve expanded state: use expand() if HUD is open, update() if collapsed
                     if case .expanded = appState.hudPresentation {
                         controller.expand(notchGeometry: appState.notchGeometry)
                     } else {
@@ -55,24 +98,8 @@ final class NotchProApp: NSObject, NSApplicationDelegate {
             }
         }
 
-        // Observe hudPresentation changes to resize the panel
+        // Resize panel when HUD presentation changes
         observePresentation(controller: controller)
-
-        let observer = DisplayChangeObserver(
-            bus: bus,
-            geometryProvider: geometryProvider,
-            appState: appState
-        )
-        observer.start()
-        displayObserver = observer
-
-        let engine = AIActionEngine(bus: bus, secureStore: SecureSettingsStore.shared)
-        engine.start()
-        aiEngine = engine
-
-        let monitor = NowPlayingMonitor(bus: bus)
-        monitor.start()
-        nowPlayingMonitor = monitor
     }
 
     private func observePresentation(controller: NotchWindowController) {
@@ -81,7 +108,6 @@ final class NotchProApp: NSObject, NSApplicationDelegate {
         } onChange: { [weak self, weak controller] in
             Task { @MainActor [weak self, weak controller] in
                 guard let self, let controller else { return }
-                // Re-register before reading state so rapid transitions are never missed
                 self.observePresentation(controller: controller)
                 switch self.appState.hudPresentation {
                 case .pill:
@@ -95,10 +121,10 @@ final class NotchProApp: NSObject, NSApplicationDelegate {
 
     func applicationWillTerminate(_ notification: Notification) {
         eventTask?.cancel()
+        hotkeyManager?.stop()
         nowPlayingMonitor?.stop()
         aiEngine?.stop()
         displayObserver?.stop()
-        // Unregister widgets (calls deactivate() on each)
         let registry = WidgetRegistry.shared
         registry.unregister(.media)
         registry.unregister(.calendar)
