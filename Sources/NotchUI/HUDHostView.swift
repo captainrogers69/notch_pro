@@ -1,6 +1,7 @@
 import AppKit
 import SwiftUI
 
+@MainActor
 final class HUDHostView: NSHostingView<NotchPillView> {
     init(appState: AppState) {
         super.init(rootView: NotchPillView(appState: appState))

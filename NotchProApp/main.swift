@@ -42,22 +42,6 @@ final class NotchProApp: NSObject, NSApplicationDelegate {
         controller.show()
         windowController = controller
 
-        let observer = DisplayChangeObserver(
-            bus: bus,
-            geometryProvider: geometryProvider,
-            appState: appState
-        )
-        observer.start()
-        displayObserver = observer
-
-        let engine = AIActionEngine(bus: bus, secureStore: SecureSettingsStore.shared)
-        engine.start()
-        aiEngine = engine
-
-        let monitor = NowPlayingMonitor(bus: bus)
-        monitor.start()
-        nowPlayingMonitor = monitor
-
         eventTask = Task { @MainActor in
             for await event in bus.subscribe() {
                 if case .displayConfigChanged = event {
@@ -73,6 +57,22 @@ final class NotchProApp: NSObject, NSApplicationDelegate {
 
         // Observe hudPresentation changes to resize the panel
         observePresentation(controller: controller)
+
+        let observer = DisplayChangeObserver(
+            bus: bus,
+            geometryProvider: geometryProvider,
+            appState: appState
+        )
+        observer.start()
+        displayObserver = observer
+
+        let engine = AIActionEngine(bus: bus, secureStore: SecureSettingsStore.shared)
+        engine.start()
+        aiEngine = engine
+
+        let monitor = NowPlayingMonitor(bus: bus)
+        monitor.start()
+        nowPlayingMonitor = monitor
     }
 
     private func observePresentation(controller: NotchWindowController) {

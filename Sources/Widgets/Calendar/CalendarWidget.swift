@@ -27,10 +27,12 @@ final class CalendarWidget: Widget {
     private(set) var batteryLevel: Int? = nil
 
     func activate() {
-        batteryLevel = Self.readBatteryLevel()
         guard loadTask == nil else { return }
-        loadTask = Task { [weak self] in
+        loadTask = Task { @MainActor [weak self] in
             guard let self else { return }
+            // Read battery off main thread, update on main
+            let level = await Task.detached { CalendarWidget.readBatteryLevel() }.value
+            self.batteryLevel = level
             let granted = await self.provider.requestAccess()
             guard !Task.isCancelled else { return }
             if granted {
@@ -50,7 +52,7 @@ final class CalendarWidget: Widget {
         batteryLevel = nil
     }
 
-    private static func readBatteryLevel() -> Int? {
+    private nonisolated static func readBatteryLevel() -> Int? {
         let info = IOPSCopyPowerSourcesInfo().takeRetainedValue()
         let list = IOPSCopyPowerSourcesList(info).takeRetainedValue() as [AnyObject]
         guard let source = list.first else { return nil }

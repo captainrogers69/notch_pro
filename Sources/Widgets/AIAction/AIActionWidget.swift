@@ -25,7 +25,7 @@ final class AIActionWidget: Widget {
 
     func activate() {
         guard subscriptionTask == nil else { return }
-        subscriptionTask = Task { [weak self] in
+        subscriptionTask = Task { @MainActor [weak self] in
             guard let self else { return }
             for await event in self.bus.subscribe() {
                 guard !Task.isCancelled else { return }

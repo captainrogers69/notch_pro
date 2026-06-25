@@ -38,7 +38,7 @@ final class DisplayChangeObserver {
 
     private func handleDisplayChange() {
         let geometry = geometryProvider.currentGeometry()
-        logger.info("Display config changed: hasPhysicalNotch=\(geometry.hasPhysicalNotch), frame=\(geometry.frame.debugDescription)")
+        logger.debug("DisplayChangeObserver: display config changed, new geometry frame=\(geometry.frame.debugDescription)")
         appState.update(geometry: geometry)
         bus.publish(.displayConfigChanged)
     }
