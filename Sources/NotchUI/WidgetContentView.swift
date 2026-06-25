@@ -38,7 +38,13 @@ struct WidgetContentView: View {
             } else {
                 EmptyView()
             }
-        case .notifications, .liveActivity:
+        case .timer:
+            if let widget = appState.timerWidget {
+                TimerWidgetView(widget: widget)
+            } else {
+                EmptyView()
+            }
+        case .camera, .notifications, .liveActivity:
             EmptyView()
         }
     }

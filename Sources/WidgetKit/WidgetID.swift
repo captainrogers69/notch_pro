@@ -3,7 +3,9 @@ enum WidgetID: String, Sendable, Equatable, Hashable, CaseIterable {
     case calendar
     case fileShelf
     case aiAction
-    // v2 stubs — not registered in MVP, not implemented
+    case timer
+    case camera
+    // v2 stubs — not registered in MVP
     case notifications
     case liveActivity
 }

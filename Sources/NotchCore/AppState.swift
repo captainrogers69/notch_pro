@@ -18,6 +18,7 @@ final class AppState {
     var calendarWidget: CalendarWidget?
     var fileShelfWidget: FileShelfWidget?
     var aiActionWidget: AIActionWidget?
+    var timerWidget: TimerWidget?
 
     func update(geometry: NotchGeometry) {
         notchGeometry = geometry

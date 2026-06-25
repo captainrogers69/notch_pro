@@ -76,7 +76,9 @@ struct ExpandedHUDView: View {
                 if let w = appState.aiActionWidget { AIActionWidgetView(widget: w) } else { EmptyView() }
             case .fileShelf:
                 if let w = appState.fileShelfWidget { FileShelfWidgetView(widget: w) } else { EmptyView() }
-            case .notifications, .liveActivity:
+            case .timer:
+                if let w = appState.timerWidget { TimerWidgetView(widget: w) } else { EmptyView() }
+            case .camera, .notifications, .liveActivity:
                 EmptyView()
             }
         }
