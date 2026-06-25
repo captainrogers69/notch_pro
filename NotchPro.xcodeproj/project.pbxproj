@@ -9,20 +9,24 @@
 /* Begin PBXBuildFile section */
 		002426081EDF8A003AED4FE8 /* NotchGeometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = CFE5218C9F0BF3F64F93F839 /* NotchGeometry.swift */; };
 		0422BD7C23BCA9A1D401405C /* WidgetKitTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4F954FDD1D075E572BF85FB2 /* WidgetKitTests.swift */; };
+		0D025ED8760670B88190E0CB /* CalendarProviding.swift in Sources */ = {isa = PBXBuildFile; fileRef = 65B814C332F65D5AF4FE5B46 /* CalendarProviding.swift */; };
 		104C9DC58789E5B29B01B6EB /* EventBus.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2D28AD36E09ADB2FCB2967BD /* EventBus.swift */; };
 		126B3876C58691C545A202BF /* AIProviderID.swift in Sources */ = {isa = PBXBuildFile; fileRef = F088F68AC7933B256F9FABF2 /* AIProviderID.swift */; };
 		13F90B53441851DB723B9524 /* WidgetRegistry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1AAE6E36EBB740B602AC7E0C /* WidgetRegistry.swift */; };
 		195162B8E6DD4E652BE1E682 /* NotchWindowControllerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3E2CC917AE860596B81BF3CF /* NotchWindowControllerTests.swift */; };
 		26291C935DE43EF64AAA0B81 /* Widget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46421C577A29BC13A6784F73 /* Widget.swift */; };
+		298FD48F1F17C4F65C754860 /* CalendarWidgetTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A8A382F30EE40B0F4CA163 /* CalendarWidgetTests.swift */; };
 		2FA9CE16E6EE33C07D7BC639 /* ClaudeProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A7C67FB087382D6F966D24A /* ClaudeProvider.swift */; };
 		44BFED7B36B0C2F061806025 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6A4345B6FC0488E5AF93535E /* AppDelegate.swift */; };
 		470E7A2D972078618FC5D87A /* AppState.swift in Sources */ = {isa = PBXBuildFile; fileRef = 60754AD9FC82702A0D0F8B50 /* AppState.swift */; };
 		4CF836DE5A619D3065C133D8 /* MediaWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B6E141D1CA93990001EEFA0 /* MediaWidget.swift */; };
 		53CC105C5F05DDAAE715FA17 /* PromptTemplatesTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 40EAD22688182705C1B085AE /* PromptTemplatesTests.swift */; };
 		57B0F296BACDC2FED6AB006B /* HUDHostView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 120E00FDDB830A9AC433A9BA /* HUDHostView.swift */; };
+		5FA4B19094DBA82FE24744FC /* CalendarWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6280937057C5845EFCB80FF4 /* CalendarWidgetView.swift */; };
 		6124A0D209CCC55BEF2BCD6D /* ClaudeProviderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61D3C97E8AA23C5AF5599F66 /* ClaudeProviderTests.swift */; };
 		62E7223655C90231746DF60D /* NotchCoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E186BE76AFE1885FCDFC433E /* NotchCoreTests.swift */; };
 		6D3A7E6CDA8E3EEE1093023E /* AppEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9EDE9A2B8929CBE0A60003FB /* AppEvent.swift */; };
+		752932880B455B04CF7C695F /* CalendarWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 865447CB9B34999F729D1CA8 /* CalendarWidget.swift */; };
 		7C67BA7046726C591BC83C0C /* OpenAIProviderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52B8C8BF71BEEEB569E1E1E7 /* OpenAIProviderTests.swift */; };
 		7D875A8E1EE64611DFABCCE7 /* MediaWidgetTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC122F33E6403699C536166D /* MediaWidgetTests.swift */; };
 		88712267710005AD769A2E8A /* EventBusTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = F62E32C225DDDC5C80E174D1 /* EventBusTests.swift */; };
@@ -31,6 +35,7 @@
 		991D0DDB2B3A043EF973188E /* OpenAIProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 725F93A718298B720590E34F /* OpenAIProvider.swift */; };
 		99B49835525704142CA366B4 /* NowPlayingMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0DB03F89DD53E168921459D /* NowPlayingMonitor.swift */; };
 		99BA07E4E690679F690AC376 /* PromptTemplates.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99AD75FD21DED0ECE37EAEAA /* PromptTemplates.swift */; };
+		A3031396D658737DF38F1B63 /* SystemCalendarProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0A8B10F8C41D7EA4A670050F /* SystemCalendarProvider.swift */; };
 		A4F276EDB05C551E09D2AFA7 /* main.swift in Sources */ = {isa = PBXBuildFile; fileRef = F6509C3E0A355D80B239A4A4 /* main.swift */; };
 		A7E363FD756F5E66C78D6A21 /* NotchWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1A190B75DE55D2636639D884 /* NotchWindowController.swift */; };
 		B9A08FC29979E1A27C1DC9C7 /* SecureSettingsStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2392977A8AB5A98D564A2E67 /* SecureSettingsStoreTests.swift */; };
@@ -59,7 +64,9 @@
 
 /* Begin PBXFileReference section */
 		03F5C8A7B06199C0818226A4 /* NotchPro.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = NotchPro.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		06A8A382F30EE40B0F4CA163 /* CalendarWidgetTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarWidgetTests.swift; sourceTree = "<group>"; };
 		0847BA2FB4E20E7657541EA9 /* WidgetID.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetID.swift; sourceTree = "<group>"; };
+		0A8B10F8C41D7EA4A670050F /* SystemCalendarProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemCalendarProvider.swift; sourceTree = "<group>"; };
 		120E00FDDB830A9AC433A9BA /* HUDHostView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HUDHostView.swift; sourceTree = "<group>"; };
 		1A190B75DE55D2636639D884 /* NotchWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchWindowController.swift; sourceTree = "<group>"; };
 		1AAE6E36EBB740B602AC7E0C /* WidgetRegistry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetRegistry.swift; sourceTree = "<group>"; };
@@ -81,8 +88,11 @@
 		52B8C8BF71BEEEB569E1E1E7 /* OpenAIProviderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenAIProviderTests.swift; sourceTree = "<group>"; };
 		60754AD9FC82702A0D0F8B50 /* AppState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppState.swift; sourceTree = "<group>"; };
 		61D3C97E8AA23C5AF5599F66 /* ClaudeProviderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ClaudeProviderTests.swift; sourceTree = "<group>"; };
+		6280937057C5845EFCB80FF4 /* CalendarWidgetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarWidgetView.swift; sourceTree = "<group>"; };
+		65B814C332F65D5AF4FE5B46 /* CalendarProviding.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarProviding.swift; sourceTree = "<group>"; };
 		6A4345B6FC0488E5AF93535E /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		725F93A718298B720590E34F /* OpenAIProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OpenAIProvider.swift; sourceTree = "<group>"; };
+		865447CB9B34999F729D1CA8 /* CalendarWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarWidget.swift; sourceTree = "<group>"; };
 		99AD75FD21DED0ECE37EAEAA /* PromptTemplates.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromptTemplates.swift; sourceTree = "<group>"; };
 		9EDE9A2B8929CBE0A60003FB /* AppEvent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppEvent.swift; sourceTree = "<group>"; };
 		A0DB03F89DD53E168921459D /* NowPlayingMonitor.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NowPlayingMonitor.swift; sourceTree = "<group>"; };
@@ -108,6 +118,7 @@
 		012B1752C82CEF8AA5023EBA /* Widgets */ = {
 			isa = PBXGroup;
 			children = (
+				2F42D9E5AAB7A4328C86DF98 /* Calendar */,
 				3B2C2C792B16994172E8CB50 /* Media */,
 			);
 			path = Widgets;
@@ -124,6 +135,16 @@
 			path = Tests;
 			sourceTree = "<group>";
 		};
+		2F42D9E5AAB7A4328C86DF98 /* Calendar */ = {
+			isa = PBXGroup;
+			children = (
+				65B814C332F65D5AF4FE5B46 /* CalendarProviding.swift */,
+				865447CB9B34999F729D1CA8 /* CalendarWidget.swift */,
+				0A8B10F8C41D7EA4A670050F /* SystemCalendarProvider.swift */,
+			);
+			path = Calendar;
+			sourceTree = "<group>";
+		};
 		3B2C2C792B16994172E8CB50 /* Media */ = {
 			isa = PBXGroup;
 			children = (
@@ -136,6 +157,7 @@
 		52BF9203C95AF3D8047ECF88 /* Widgets */ = {
 			isa = PBXGroup;
 			children = (
+				6280937057C5845EFCB80FF4 /* CalendarWidgetView.swift */,
 				AD5AB927316687F3235B4ACF /* MediaWidgetView.swift */,
 			);
 			path = Widgets;
@@ -253,6 +275,7 @@
 		F198A232478464C56CAB5344 /* WidgetsTests */ = {
 			isa = PBXGroup;
 			children = (
+				06A8A382F30EE40B0F4CA163 /* CalendarWidgetTests.swift */,
 				BC122F33E6403699C536166D /* MediaWidgetTests.swift */,
 			);
 			path = WidgetsTests;
@@ -371,6 +394,9 @@
 				44BFED7B36B0C2F061806025 /* AppDelegate.swift in Sources */,
 				6D3A7E6CDA8E3EEE1093023E /* AppEvent.swift in Sources */,
 				470E7A2D972078618FC5D87A /* AppState.swift in Sources */,
+				0D025ED8760670B88190E0CB /* CalendarProviding.swift in Sources */,
+				752932880B455B04CF7C695F /* CalendarWidget.swift in Sources */,
+				5FA4B19094DBA82FE24744FC /* CalendarWidgetView.swift in Sources */,
 				2FA9CE16E6EE33C07D7BC639 /* ClaudeProvider.swift in Sources */,
 				F04F181E28870F4A0EF1E0C4 /* DisplayChangeObserver.swift in Sources */,
 				104C9DC58789E5B29B01B6EB /* EventBus.swift in Sources */,
@@ -385,6 +411,7 @@
 				991D0DDB2B3A043EF973188E /* OpenAIProvider.swift in Sources */,
 				99BA07E4E690679F690AC376 /* PromptTemplates.swift in Sources */,
 				FAB9D72619C2569632096A70 /* SecureSettingsStore.swift in Sources */,
+				A3031396D658737DF38F1B63 /* SystemCalendarProvider.swift in Sources */,
 				26291C935DE43EF64AAA0B81 /* Widget.swift in Sources */,
 				DE58631B17B9A4D1EEFEE828 /* WidgetContentView.swift in Sources */,
 				C579FC540591974342CDB465 /* WidgetID.swift in Sources */,
@@ -398,6 +425,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				BD30C33B8BB849C133E68E3F /* AIActionEngineTests.swift in Sources */,
+				298FD48F1F17C4F65C754860 /* CalendarWidgetTests.swift in Sources */,
 				6124A0D209CCC55BEF2BCD6D /* ClaudeProviderTests.swift in Sources */,
 				88712267710005AD769A2E8A /* EventBusTests.swift in Sources */,
 				7D875A8E1EE64611DFABCCE7 /* MediaWidgetTests.swift in Sources */,

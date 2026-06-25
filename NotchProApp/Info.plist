@@ -28,5 +28,7 @@
     <false/>
     <key>NSSupportsSuddenTermination</key>
     <false/>
+    <key>NSCalendarsUsageDescription</key>
+    <string>Notch Pro shows your upcoming events in the notch area.</string>
 </dict>
 </plist>
