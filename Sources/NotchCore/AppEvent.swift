@@ -25,6 +25,15 @@ struct NowPlayingInfo: Sendable, Equatable {
     let title: String
     let artist: String
     let isPlaying: Bool
+    let artworkData: Data?
+
+    init(title: String, artist: String, isPlaying: Bool, artworkData: Data? = nil) {
+        self.title = title
+        self.artist = artist
+        self.isPlaying = isPlaying
+        self.artworkData = artworkData
+    }
+
     static let empty = NowPlayingInfo(title: "", artist: "", isPlaying: false)
 }
 

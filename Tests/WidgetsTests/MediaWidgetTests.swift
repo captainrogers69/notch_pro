@@ -60,4 +60,17 @@ final class MediaWidgetTests: XCTestCase {
         let widget = MediaWidget(bus: bus)
         XCTAssertTrue(widget.supportsExpandedPresentation)
     }
+
+    func test_nowPlayingInfo_withArtwork_equalsSameData() {
+        let data = Data([0x89, 0x50, 0x4E, 0x47])
+        let a = NowPlayingInfo(title: "T", artist: "A", isPlaying: true, artworkData: data)
+        let b = NowPlayingInfo(title: "T", artist: "A", isPlaying: true, artworkData: data)
+        XCTAssertEqual(a, b)
+    }
+
+    func test_nowPlayingInfo_differentArtwork_notEqual() {
+        let a = NowPlayingInfo(title: "T", artist: "A", isPlaying: true, artworkData: Data([0x01]))
+        let b = NowPlayingInfo(title: "T", artist: "A", isPlaying: true, artworkData: Data([0x02]))
+        XCTAssertNotEqual(a, b)
+    }
 }

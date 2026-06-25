@@ -1,41 +1,72 @@
-import Foundation
+import AppKit
 
 @MainActor
 final class NowPlayingMonitor {
     private let bus: EventBus
-    private var observer: NSObjectProtocol?
+    private var observerMusic: NSObjectProtocol?
+    private var observerSpotify: NSObjectProtocol?
 
     init(bus: EventBus) {
         self.bus = bus
     }
 
     func start() {
-        guard observer == nil else { return }
+        guard observerMusic == nil else { return }
         let nc = DistributedNotificationCenter.default()
-        observer = nc.addObserver(
+
+        observerMusic = nc.addObserver(
             forName: NSNotification.Name("com.apple.Music.playerInfo"),
             object: nil,
             queue: .main
         ) { [weak self] notification in
             Task { @MainActor [weak self] in
-                self?.handleNotification(notification)
+                self?.handleAppleMusicNotification(notification)
+            }
+        }
+
+        observerSpotify = nc.addObserver(
+            forName: NSNotification.Name("com.spotify.client.PlaybackStateChanged"),
+            object: nil,
+            queue: .main
+        ) { [weak self] notification in
+            Task { @MainActor [weak self] in
+                self?.handleSpotifyNotification(notification)
             }
         }
     }
 
     func stop() {
-        if let obs = observer {
-            DistributedNotificationCenter.default().removeObserver(obs)
-            observer = nil
-        }
+        let nc = DistributedNotificationCenter.default()
+        if let obs = observerMusic { nc.removeObserver(obs) }
+        if let obs = observerSpotify { nc.removeObserver(obs) }
+        observerMusic = nil
+        observerSpotify = nil
     }
 
-    private func handleNotification(_ notification: Notification) {
+    private func handleAppleMusicNotification(_ notification: Notification) {
         guard let info = notification.userInfo else { return }
         let title = info["Name"] as? String ?? ""
         let artist = info["Artist"] as? String ?? ""
         let state = info["Player State"] as? String ?? ""
-        let isPlaying = state == "Playing"
-        bus.publish(.nowPlayingChanged(NowPlayingInfo(title: title, artist: artist, isPlaying: isPlaying)))
+        let artworkData = info["artworkData"] as? Data
+        bus.publish(.nowPlayingChanged(NowPlayingInfo(
+            title: title,
+            artist: artist,
+            isPlaying: state == "Playing",
+            artworkData: artworkData
+        )))
+    }
+
+    private func handleSpotifyNotification(_ notification: Notification) {
+        guard let info = notification.userInfo else { return }
+        let title = info["Track Name"] as? String ?? ""
+        let artist = info["Artist Name"] as? String ?? ""
+        let state = info["Player State"] as? String ?? ""
+        bus.publish(.nowPlayingChanged(NowPlayingInfo(
+            title: title,
+            artist: artist,
+            isPlaying: state == "Playing",
+            artworkData: nil
+        )))
     }
 }
