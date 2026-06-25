@@ -18,6 +18,7 @@ final class AIActionEngine {
     }
 
     func start() {
+        guard subscriptionTask == nil else { return }
         subscriptionTask = Task { [weak self] in
             guard let self else { return }
             for await event in self.bus.subscribe() {
@@ -35,6 +36,7 @@ final class AIActionEngine {
     }
 
     private func handle(actionID: AIActionID, clipboardSnapshot: String) async {
+        guard !Task.isCancelled else { return }
         // clipboardSnapshot must never be logged — see production-readiness.md §4.1
         guard !clipboardSnapshot.isEmpty else {
             bus.publish(.aiResultReady(actionID: actionID, result: .failure(.clipboardEmpty)))

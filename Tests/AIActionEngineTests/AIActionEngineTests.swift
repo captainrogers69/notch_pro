@@ -141,6 +141,5 @@ final class AIActionEngineTests: XCTestCase {
         engine.stop()
         bus.publish(.aiActionRequested(actionID: .translate, clipboardSnapshot: "content"))
         try? await Task.sleep(nanoseconds: 100_000_000)
-        XCTAssertTrue(true)
     }
 }
