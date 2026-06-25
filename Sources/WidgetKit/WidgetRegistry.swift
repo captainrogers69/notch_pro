@@ -1,5 +1,6 @@
 import os
 
+@MainActor
 final class WidgetRegistry {
     static let shared = WidgetRegistry()
     private(set) var widgets: [any Widget] = []

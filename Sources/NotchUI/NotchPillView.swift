@@ -15,10 +15,8 @@ struct NotchPillView: View {
 
     private var pillHeight: CGFloat {
         switch appState.hudPresentation {
-        case .pill:
-            return isHovered ? 36 : 32
-        case .expanded:
-            return 32
+        case .pill: return isHovered ? 36 : 32
+        case .expanded: return 200
         }
     }
 
@@ -30,11 +28,14 @@ struct NotchPillView: View {
                 .animation(.spring(response: 0.25, dampingFraction: 0.8), value: appState.hudPresentation)
                 .animation(.easeInOut(duration: 0.15), value: isHovered)
 
-            // Placeholder content — replaced by real widget views in WidgetKit plan
-            if case .pill = appState.hudPresentation {
+            switch appState.hudPresentation {
+            case .pill:
                 Text("◆")
                     .font(.system(size: 9))
                     .foregroundColor(.white.opacity(0.4))
+            case .expanded:
+                WidgetContentView(appState: appState)
+                    .frame(width: pillWidth, height: pillHeight)
             }
         }
         .onHover { hovering in

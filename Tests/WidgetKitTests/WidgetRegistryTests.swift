@@ -1,6 +1,7 @@
 import XCTest
 @testable import NotchPro
 
+@MainActor
 final class WidgetRegistryTests: XCTestCase {
 
     func test_register_callsActivate() {
@@ -53,6 +54,7 @@ final class WidgetRegistryTests: XCTestCase {
 
 // MARK: - Test double
 
+@MainActor
 private final class MockWidget: Widget {
     let id: WidgetID = .media
     let preferredOrder: Int = 0

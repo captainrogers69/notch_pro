@@ -35,6 +35,7 @@
 		B9A08FC29979E1A27C1DC9C7 /* SecureSettingsStoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2392977A8AB5A98D564A2E67 /* SecureSettingsStoreTests.swift */; };
 		C579FC540591974342CDB465 /* WidgetID.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0847BA2FB4E20E7657541EA9 /* WidgetID.swift */; };
 		D98DB6596BF0B1433D45F065 /* MockURLProtocol.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF63CB878D319DD8C4B7BF3C /* MockURLProtocol.swift */; };
+		B2C3D4E5F6A7B8C9D0E1F2A3 /* WidgetContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F6A7B8C9D0E1F2 /* WidgetContentView.swift */; };
 		D9E69D5C072E744265D234C5 /* NotchPillView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 487DD6518B7F29417AC91EA7 /* NotchPillView.swift */; };
 		E97D7FC5E69BDB22D72EE420 /* NotchGeometryProviderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E90FD445A2C5BD338FE780EC /* NotchGeometryProviderTests.swift */; };
 		F04F181E28870F4A0EF1E0C4 /* DisplayChangeObserver.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9310C5E4B8EFC45DF7C5957 /* DisplayChangeObserver.swift */; };
@@ -68,6 +69,7 @@
 		40EAD22688182705C1B085AE /* PromptTemplatesTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PromptTemplatesTests.swift; sourceTree = "<group>"; };
 		42CE46C9C42E7F7E6E097285 /* AIProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIProvider.swift; sourceTree = "<group>"; };
 		46421C577A29BC13A6784F73 /* Widget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Widget.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F6A7B8C9D0E1F2 /* WidgetContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetContentView.swift; sourceTree = "<group>"; };
 		487DD6518B7F29417AC91EA7 /* NotchPillView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchPillView.swift; sourceTree = "<group>"; };
 		4D37FA281A006145D282FC08 /* SecureSettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecureSettingsStore.swift; sourceTree = "<group>"; };
 		4F954FDD1D075E572BF85FB2 /* WidgetKitTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetKitTests.swift; sourceTree = "<group>"; };
@@ -177,6 +179,7 @@
 			children = (
 				BBAAFC3141E4ADF045193EB6 /* .gitkeep */,
 				120E00FDDB830A9AC433A9BA /* HUDHostView.swift */,
+			A1B2C3D4E5F6A7B8C9D0E1F2 /* WidgetContentView.swift */,
 				487DD6518B7F29417AC91EA7 /* NotchPillView.swift */,
 			);
 			path = NotchUI;
@@ -330,6 +333,7 @@
 				57B0F296BACDC2FED6AB006B /* HUDHostView.swift in Sources */,
 				002426081EDF8A003AED4FE8 /* NotchGeometry.swift in Sources */,
 				92BFE15FB2C21319FFF75C74 /* NotchGeometryProvider.swift in Sources */,
+			B2C3D4E5F6A7B8C9D0E1F2A3 /* WidgetContentView.swift in Sources */,
 				D9E69D5C072E744265D234C5 /* NotchPillView.swift in Sources */,
 				A7E363FD756F5E66C78D6A21 /* NotchWindowController.swift in Sources */,
 				991D0DDB2B3A043EF973188E /* OpenAIProvider.swift in Sources */,
