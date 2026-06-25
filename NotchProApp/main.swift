@@ -61,7 +61,12 @@ final class NotchProApp: NSObject, NSApplicationDelegate {
         eventTask = Task { @MainActor in
             for await event in bus.subscribe() {
                 if case .displayConfigChanged = event {
-                    controller.update(geometry: appState.notchGeometry)
+                    // Preserve expanded state: use expand() if HUD is open, update() if collapsed
+                    if case .expanded = appState.hudPresentation {
+                        controller.expand(notchGeometry: appState.notchGeometry)
+                    } else {
+                        controller.update(geometry: appState.notchGeometry)
+                    }
                 }
             }
         }
@@ -76,13 +81,14 @@ final class NotchProApp: NSObject, NSApplicationDelegate {
         } onChange: { [weak self, weak controller] in
             Task { @MainActor [weak self, weak controller] in
                 guard let self, let controller else { return }
+                // Re-register before reading state so rapid transitions are never missed
+                self.observePresentation(controller: controller)
                 switch self.appState.hudPresentation {
                 case .pill:
                     controller.collapse(notchGeometry: self.appState.notchGeometry)
                 case .expanded:
                     controller.expand(notchGeometry: self.appState.notchGeometry)
                 }
-                self.observePresentation(controller: controller)
             }
         }
     }
