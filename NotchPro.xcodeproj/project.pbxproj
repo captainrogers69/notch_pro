@@ -18,6 +18,7 @@
 		298FD48F1F17C4F65C754860 /* CalendarWidgetTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A8A382F30EE40B0F4CA163 /* CalendarWidgetTests.swift */; };
 		2FA9CE16E6EE33C07D7BC639 /* ClaudeProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A7C67FB087382D6F966D24A /* ClaudeProvider.swift */; };
 		2FD171FD3C130EF4696A840F /* HUDTabBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED40A21A80185F6F3F658BE2 /* HUDTabBar.swift */; };
+		336E2CE2E8F3473186C6389B /* ExpandedHUDView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C28408BF3F0451E8E7534FB /* ExpandedHUDView.swift */; };
 		04C48BF8EAAA4D55B508542C /* MusicVisualizerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD03AB78ADB34C968B1B6C6B /* MusicVisualizerView.swift */; };
 		386D10A4D733E97670D722E0 /* SettingsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3ADE9122D66A192E03DE14F /* SettingsViewModel.swift */; };
 		3F747CA66D62673353E2753B /* FileShelfWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CBE304DDC21991F5DB1EBC1 /* FileShelfWidgetView.swift */; };
@@ -146,6 +147,7 @@
 		E4D68B91B96E631E29172211 /* NowPlayingMonitorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NowPlayingMonitorTests.swift; sourceTree = "<group>"; };
 		E90FD445A2C5BD338FE780EC /* NotchGeometryProviderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchGeometryProviderTests.swift; sourceTree = "<group>"; };
 		ED40A21A80185F6F3F658BE2 /* HUDTabBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HUDTabBar.swift; sourceTree = "<group>"; };
+		9C28408BF3F0451E8E7534FB /* ExpandedHUDView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ExpandedHUDView.swift; sourceTree = "<group>"; };
 		FD03AB78ADB34C968B1B6C6B /* MusicVisualizerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicVisualizerView.swift; sourceTree = "<group>"; };
 		F088F68AC7933B256F9FABF2 /* AIProviderID.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIProviderID.swift; sourceTree = "<group>"; };
 		F62E32C225DDDC5C80E174D1 /* EventBusTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventBusTests.swift; sourceTree = "<group>"; };
@@ -326,6 +328,7 @@
 			isa = PBXGroup;
 			children = (
 				BBAAFC3141E4ADF045193EB6 /* .gitkeep */,
+				9C28408BF3F0451E8E7534FB /* ExpandedHUDView.swift */,
 				120E00FDDB830A9AC433A9BA /* HUDHostView.swift */,
 				ED40A21A80185F6F3F658BE2 /* HUDTabBar.swift */,
 				FD03AB78ADB34C968B1B6C6B /* MusicVisualizerView.swift */,
@@ -519,6 +522,7 @@
 				2FA9CE16E6EE33C07D7BC639 /* ClaudeProvider.swift in Sources */,
 				F04F181E28870F4A0EF1E0C4 /* DisplayChangeObserver.swift in Sources */,
 				104C9DC58789E5B29B01B6EB /* EventBus.swift in Sources */,
+				336E2CE2E8F3473186C6389B /* ExpandedHUDView.swift in Sources */,
 				DFA5443D83C253221266C90E /* FileShelfWidget.swift in Sources */,
 				3F747CA66D62673353E2753B /* FileShelfWidgetView.swift in Sources */,
 				57B0F296BACDC2FED6AB006B /* HUDHostView.swift in Sources */,

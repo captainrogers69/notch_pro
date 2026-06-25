@@ -101,41 +101,17 @@ struct NotchPillView: View {
         post(down: false)
     }
 
-    // MARK: - Expanded State (temporary — Task 3 replaces this)
+    // MARK: - Expanded State
 
     private var expandedContent: some View {
-        VStack(spacing: 0) {
-            Color.clear
-                .frame(maxWidth: .infinity)
-                .frame(height: kExpandedNotchHeight)
-                .contentShape(Rectangle())
-                .onTapGesture {
-                    withAnimation(.spring(response: 0.3, dampingFraction: 0.75)) {
-                        appState.hudPresentation = .pill
-                    }
+        ExpandedHUDView(
+            appState: appState,
+            onClose: {
+                withAnimation(.spring(response: 0.3, dampingFraction: 0.75)) {
+                    appState.hudPresentation = .pill
                 }
-
-            WidgetContentView(appState: appState)
-                .frame(maxWidth: .infinity)
-                .frame(height: NotchWindowController.expandedContentHeight - 36)
-
-            HUDTabBar(
-                currentWidget: {
-                    if case .expanded(let id) = appState.hudPresentation { return id }
-                    return .media
-                }(),
-                onSelect: { id in appState.hudPresentation = .expanded(id) },
-                onClose: {
-                    withAnimation(.spring(response: 0.3, dampingFraction: 0.75)) {
-                        appState.hudPresentation = .pill
-                    }
-                }
-            )
-            .frame(height: 36)
-        }
-        .background(
-            RoundedRectangle(cornerRadius: appState.notchGeometry.hasPhysicalNotch ? 0 : 12)
-                .fill(Color.black)
+            },
+            onSettings: { }
         )
         .frame(
             width: appState.notchGeometry.frame.width,
