@@ -160,6 +160,7 @@ final class HotkeyManager {
         )
         if status == noErr {
             registeredRefs[id] = ref
+            registrationFailures.remove(id)
         } else {
             registrationFailures.insert(id)
             logger.warning("HotkeyManager: failed to register hotkey \(id.rawValue), status=\(status)")

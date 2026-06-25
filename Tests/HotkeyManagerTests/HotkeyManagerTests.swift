@@ -89,7 +89,8 @@ final class HotkeyManagerTests: XCTestCase {
                 }
             }
         }
-        await Task.yield()
+        // Give the subscription task time to reach its await point
+        try? await Task.sleep(nanoseconds: 50_000_000) // 50ms
         manager.handleHotkeyFired(carbonID: HotkeyManager.carbonID(for: .aiSummarize))
         await fulfillment(of: [expectation], timeout: 1.0)
         task.cancel()
