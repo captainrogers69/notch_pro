@@ -17,3 +17,6 @@ Spikes/**/build/
 
 # sdd scratch/ledger
 .superpowers/sdd/
+
+# Compiled spike/test binaries at repo root
+test_sendable

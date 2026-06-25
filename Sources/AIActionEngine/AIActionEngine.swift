@@ -68,7 +68,15 @@ final class AIActionEngine {
             // text (AI response) must never be logged — see production-readiness.md §4.1
             bus.publish(.aiResultReady(actionID: actionID, result: .success(text)))
         } catch let error as AIProviderError {
-            logger.error("AIActionEngine: provider error category: \(String(describing: error))")
+            let safeDescription: String
+            switch error {
+            case .authFailed: safeDescription = "provider auth failed"
+            case .rateLimit: safeDescription = "provider rate limited"
+            case .emptyResponse: safeDescription = "provider returned empty response"
+            case .httpError(let code): safeDescription = "provider HTTP error \(code)"
+            case .networkError: safeDescription = "provider network error"
+            }
+            logger.error("AIActionEngine: \(safeDescription)")
             let mapped: AIActionError
             switch error {
             case .authFailed: mapped = .providerAuthFailed
