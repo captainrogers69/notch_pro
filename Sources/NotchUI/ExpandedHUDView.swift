@@ -55,7 +55,6 @@ struct ExpandedHUDView: View {
             .font(.system(size: 11))
             .foregroundColor(.white.opacity(0.45))
             .frame(width: 28, height: 28)
-            .contentShape(Rectangle())
     }
 
     private var ctaButtons: some View {
