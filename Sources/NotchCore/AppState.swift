@@ -19,6 +19,7 @@ final class AppState {
     var fileShelfWidget: FileShelfWidget?
     var aiActionWidget: AIActionWidget?
     var timerWidget: TimerWidget?
+    var cameraWidget: CameraWidget?
 
     func update(geometry: NotchGeometry) {
         notchGeometry = geometry

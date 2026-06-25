@@ -23,21 +23,27 @@ final class NotchProApp: NSObject, NSApplicationDelegate {
         appState.update(geometry: geometry)
 
         // Widgets
-        let mediaWidget = MediaWidget(bus: bus)
+        let mediaWidget    = MediaWidget(bus: bus)
         let calendarWidget = CalendarWidget()
         let fileShelfWidget = FileShelfWidget(bus: bus)
         let aiActionWidget = AIActionWidget(bus: bus)
+        let timerWidget    = TimerWidget()
+        let cameraWidget   = CameraWidget()
 
-        appState.mediaWidget = mediaWidget
+        appState.mediaWidget    = mediaWidget
         appState.calendarWidget = calendarWidget
         appState.fileShelfWidget = fileShelfWidget
         appState.aiActionWidget = aiActionWidget
+        appState.timerWidget    = timerWidget
+        appState.cameraWidget   = cameraWidget
 
         let registry = WidgetRegistry.shared
         registry.register(mediaWidget)
         registry.register(calendarWidget)
         registry.register(fileShelfWidget)
         registry.register(aiActionWidget)
+        registry.register(timerWidget)
+        registry.register(cameraWidget)
 
         // HUD window
         let controller = NotchWindowController(geometry: geometry)
@@ -130,6 +136,8 @@ final class NotchProApp: NSObject, NSApplicationDelegate {
         registry.unregister(.calendar)
         registry.unregister(.fileShelf)
         registry.unregister(.aiAction)
+        registry.unregister(.timer)
+        registry.unregister(.camera)
         windowController?.hide()
     }
 }
