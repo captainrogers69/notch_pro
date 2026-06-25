@@ -1,13 +1,11 @@
+import AppKit
 import SwiftUI
 
-private let kTabBarHeight: CGFloat = 36
-// Total expanded panel height = 32 (notch) + NotchWindowController.expandedContentHeight
-// Widget content zone = expandedContentHeight - kTabBarHeight
+private let kExpandedNotchHeight: CGFloat = 48   // matches NotchGeometry height from Task 1
 
 @MainActor
 struct NotchPillView: View {
     @State private var isHovered = false
-    @State private var lastWidget: WidgetID = .media
     let appState: AppState
 
     var body: some View {
@@ -15,8 +13,8 @@ struct NotchPillView: View {
             switch appState.hudPresentation {
             case .pill:
                 pillContent
-            case .expanded(let id):
-                expandedContent(widgetID: id)
+            case .expanded:
+                expandedContent
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -26,34 +24,90 @@ struct NotchPillView: View {
 
     private var pillContent: some View {
         ZStack {
-            RoundedRectangle(cornerRadius: 12)
-                .fill(Color.black)
-                .frame(
-                    width: isHovered ? 160 : 126,
-                    height: isHovered ? 36 : 32
-                )
-                .animation(.spring(response: 0.2, dampingFraction: 0.75), value: isHovered)
-
-            Image(systemName: "diamond.fill")
-                .font(.system(size: 8))
-                .foregroundColor(.white.opacity(0.35))
+            Color.black
+            HStack(spacing: 0) {
+                albumArtThumbnail
+                Spacer()
+                if isHovered {
+                    pillControls
+                } else {
+                    MusicVisualizerView(isPlaying: appState.mediaWidget?.currentInfo.isPlaying ?? false)
+                }
+            }
+            .padding(.horizontal, 12)
+            .animation(.easeInOut(duration: 0.15), value: isHovered)
         }
         .onHover { hovering in isHovered = hovering }
         .onTapGesture {
             withAnimation(.spring(response: 0.3, dampingFraction: 0.75)) {
-                appState.hudPresentation = .expanded(lastWidget)
+                appState.hudPresentation = .expanded(.media)
             }
         }
     }
 
-    // MARK: - Expanded State
+    @ViewBuilder
+    private var albumArtThumbnail: some View {
+        if let data = appState.mediaWidget?.currentInfo.artworkData,
+           let img = NSImage(data: data) {
+            Image(nsImage: img)
+                .resizable()
+                .aspectRatio(contentMode: .fill)
+                .frame(width: 34, height: 34)
+                .clipShape(RoundedRectangle(cornerRadius: 6))
+        } else {
+            Color.clear.frame(width: 34, height: 34)
+        }
+    }
 
-    private func expandedContent(widgetID: WidgetID) -> some View {
+    private var pillControls: some View {
+        HStack(spacing: 6) {
+            pillMediaButton("backward.fill") { sendMediaKey(18) }
+            pillMediaButton(appState.mediaWidget?.currentInfo.isPlaying == true ? "pause.fill" : "play.fill") { sendMediaKey(16) }
+            pillMediaButton("forward.fill") { sendMediaKey(17) }
+        }
+    }
+
+    private func pillMediaButton(_ icon: String, action: @escaping () -> Void) -> some View {
+        Button(action: action) {
+            ZStack {
+                Circle()
+                    .fill(Color.white.opacity(0.12))
+                    .frame(width: 28, height: 28)
+                Image(systemName: icon)
+                    .font(.system(size: 11))
+                    .foregroundColor(.white.opacity(0.85))
+            }
+        }
+        .buttonStyle(.plain)
+    }
+
+    // MARK: - Media Key Injection
+    // NX_KEYTYPE_PLAY=16, NX_KEYTYPE_NEXT=17, NX_KEYTYPE_PREVIOUS=18
+    private func sendMediaKey(_ keyType: Int32) {
+        func post(down: Bool) {
+            NSEvent.otherEvent(
+                with: .systemDefined,
+                location: .zero,
+                modifierFlags: .init(rawValue: down ? 0xa00 : 0xb00),
+                timestamp: ProcessInfo.processInfo.systemUptime,
+                windowNumber: 0,
+                context: nil,
+                subtype: 8,
+                data1: Int((keyType << 16) | (down ? 0xa00 : 0xb00)),
+                data2: -1
+            )?.cgEvent?.post(tap: .cgAnnotatedSessionEventTap)
+        }
+        post(down: true)
+        post(down: false)
+    }
+
+    // MARK: - Expanded State (temporary — Task 3 replaces this)
+
+    private var expandedContent: some View {
         VStack(spacing: 0) {
-            // Grip zone — 32px, matches original notch height, tap to collapse
             Color.clear
                 .frame(maxWidth: .infinity)
-                .frame(height: 32)
+                .frame(height: kExpandedNotchHeight)
                 .contentShape(Rectangle())
                 .onTapGesture {
                     withAnimation(.spring(response: 0.3, dampingFraction: 0.75)) {
@@ -61,25 +115,23 @@ struct NotchPillView: View {
                     }
                 }
 
-            // Widget content zone
             WidgetContentView(appState: appState)
                 .frame(maxWidth: .infinity)
-                .frame(height: NotchWindowController.expandedContentHeight - kTabBarHeight)
+                .frame(height: NotchWindowController.expandedContentHeight - 36)
 
-            // Tab bar zone
             HUDTabBar(
-                currentWidget: widgetID,
-                onSelect: { id in
-                    lastWidget = id
-                    appState.hudPresentation = .expanded(id)
-                },
+                currentWidget: {
+                    if case .expanded(let id) = appState.hudPresentation { return id }
+                    return .media
+                }(),
+                onSelect: { id in appState.hudPresentation = .expanded(id) },
                 onClose: {
                     withAnimation(.spring(response: 0.3, dampingFraction: 0.75)) {
                         appState.hudPresentation = .pill
                     }
                 }
             )
-            .frame(height: kTabBarHeight)
+            .frame(height: 36)
         }
         .background(
             RoundedRectangle(cornerRadius: appState.notchGeometry.hasPhysicalNotch ? 0 : 12)
@@ -87,7 +139,7 @@ struct NotchPillView: View {
         )
         .frame(
             width: appState.notchGeometry.frame.width,
-            height: NotchWindowController.expandedContentHeight + 32
+            height: NotchWindowController.expandedContentHeight + kExpandedNotchHeight
         )
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
     }

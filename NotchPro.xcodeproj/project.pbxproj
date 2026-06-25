@@ -18,6 +18,7 @@
 		298FD48F1F17C4F65C754860 /* CalendarWidgetTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 06A8A382F30EE40B0F4CA163 /* CalendarWidgetTests.swift */; };
 		2FA9CE16E6EE33C07D7BC639 /* ClaudeProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3A7C67FB087382D6F966D24A /* ClaudeProvider.swift */; };
 		2FD171FD3C130EF4696A840F /* HUDTabBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED40A21A80185F6F3F658BE2 /* HUDTabBar.swift */; };
+		04C48BF8EAAA4D55B508542C /* MusicVisualizerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = FD03AB78ADB34C968B1B6C6B /* MusicVisualizerView.swift */; };
 		386D10A4D733E97670D722E0 /* SettingsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3ADE9122D66A192E03DE14F /* SettingsViewModel.swift */; };
 		3F747CA66D62673353E2753B /* FileShelfWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CBE304DDC21991F5DB1EBC1 /* FileShelfWidgetView.swift */; };
 		3FDF25A7E0D7C566A1649C64 /* APIKeysView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C86C55D50EDCB8DBD08655E /* APIKeysView.swift */; };
@@ -145,6 +146,7 @@
 		E4D68B91B96E631E29172211 /* NowPlayingMonitorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NowPlayingMonitorTests.swift; sourceTree = "<group>"; };
 		E90FD445A2C5BD338FE780EC /* NotchGeometryProviderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchGeometryProviderTests.swift; sourceTree = "<group>"; };
 		ED40A21A80185F6F3F658BE2 /* HUDTabBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HUDTabBar.swift; sourceTree = "<group>"; };
+		FD03AB78ADB34C968B1B6C6B /* MusicVisualizerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MusicVisualizerView.swift; sourceTree = "<group>"; };
 		F088F68AC7933B256F9FABF2 /* AIProviderID.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIProviderID.swift; sourceTree = "<group>"; };
 		F62E32C225DDDC5C80E174D1 /* EventBusTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EventBusTests.swift; sourceTree = "<group>"; };
 		F6509C3E0A355D80B239A4A4 /* main.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = main.swift; sourceTree = "<group>"; };
@@ -326,6 +328,7 @@
 				BBAAFC3141E4ADF045193EB6 /* .gitkeep */,
 				120E00FDDB830A9AC433A9BA /* HUDHostView.swift */,
 				ED40A21A80185F6F3F658BE2 /* HUDTabBar.swift */,
+				FD03AB78ADB34C968B1B6C6B /* MusicVisualizerView.swift */,
 				487DD6518B7F29417AC91EA7 /* NotchPillView.swift */,
 				2D7A74FAB8621DCAF742949D /* WidgetContentView.swift */,
 				52BF9203C95AF3D8047ECF88 /* Widgets */,
@@ -520,6 +523,7 @@
 				3F747CA66D62673353E2753B /* FileShelfWidgetView.swift in Sources */,
 				57B0F296BACDC2FED6AB006B /* HUDHostView.swift in Sources */,
 				2FD171FD3C130EF4696A840F /* HUDTabBar.swift in Sources */,
+				04C48BF8EAAA4D55B508542C /* MusicVisualizerView.swift in Sources */,
 				E8C933571162541BAAC8E97F /* HotkeyBinding.swift in Sources */,
 				8E9CD59CE014DD97B041A506 /* HotkeyManager.swift in Sources */,
 				443CE1940A7770D88F8CC281 /* HotkeysView.swift in Sources */,
