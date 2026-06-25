@@ -3,6 +3,7 @@ import AppKit
 final class NotchProApp: NSObject, NSApplicationDelegate {
     private var windowController: NotchWindowController?
     private var displayObserver: DisplayChangeObserver?
+    private var aiEngine: AIActionEngine?
     private let bus = EventBus.shared
     private let appState = AppState()
     private var eventTask: Task<Void, Never>?
@@ -29,6 +30,10 @@ final class NotchProApp: NSObject, NSApplicationDelegate {
         observer.start()
         displayObserver = observer
 
+        let engine = AIActionEngine(bus: bus, secureStore: SecureSettingsStore.shared)
+        engine.start()
+        aiEngine = engine
+
         // React to display changes: reposition the window when geometry updates.
         eventTask = Task { @MainActor in
             for await event in bus.subscribe() {
@@ -41,6 +46,7 @@ final class NotchProApp: NSObject, NSApplicationDelegate {
 
     func applicationWillTerminate(_ notification: Notification) {
         eventTask?.cancel()
+        aiEngine?.stop()
         displayObserver?.stop()
         windowController?.hide()
     }
