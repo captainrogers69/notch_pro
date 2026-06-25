@@ -5,7 +5,7 @@ struct NotchGeometry: Equatable, Sendable {
     let hasPhysicalNotch: Bool
 
     static let fallback = NotchGeometry(
-        frame: NSRect(x: 700, y: 0, width: 200, height: 32),
+        frame: NSRect(x: 0, y: 0, width: 1440, height: 48),
         hasPhysicalNotch: false
     )
 }

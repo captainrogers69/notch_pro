@@ -18,40 +18,24 @@ final class NotchGeometryProvider {
         )
     }
 
-    // Static so tests can call it without a real NSScreen.
     // nonisolated: pure value computation — no NSScreen access.
     nonisolated static func geometry(
         auxiliaryTopLeftArea left: NSRect?,
         auxiliaryTopRightArea right: NSRect?,
         screenFrame: NSRect
     ) -> NotchGeometry {
-        guard let left, let right else {
-            return NotchGeometry(frame: fallbackFrame(in: screenFrame), hasPhysicalNotch: false)
-        }
-
-        let notchWidth = right.minX - left.maxX
-        guard notchWidth > 0 else {
-            return NotchGeometry(frame: fallbackFrame(in: screenFrame), hasPhysicalNotch: false)
-        }
-
-        let height: CGFloat = 32
+        let height: CGFloat = 48
         let frame = NSRect(
-            x: left.maxX,
+            x: screenFrame.minX,
             y: screenFrame.maxY - height,
-            width: notchWidth,
+            width: screenFrame.width,
             height: height
         )
-        return NotchGeometry(frame: frame, hasPhysicalNotch: true)
-    }
 
-    nonisolated private static func fallbackFrame(in screenFrame: NSRect) -> NSRect {
-        let width: CGFloat = 200
-        let height: CGFloat = 32
-        return NSRect(
-            x: screenFrame.midX - width / 2,
-            y: screenFrame.maxY - height,
-            width: width,
-            height: height
-        )
+        // hasPhysicalNotch: both auxiliary areas exist AND notch gap is positive
+        if let left, let right, (right.minX - left.maxX) > 0 {
+            return NotchGeometry(frame: frame, hasPhysicalNotch: true)
+        }
+        return NotchGeometry(frame: frame, hasPhysicalNotch: false)
     }
 }
