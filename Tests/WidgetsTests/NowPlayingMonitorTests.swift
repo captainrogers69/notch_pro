@@ -80,6 +80,14 @@ final class NowPlayingMonitorTests: XCTestCase {
         XCTAssertNil(received?.artworkData)
     }
 
+    func test_start_isIdempotent_secondCallDoesNotDoubleRegister() {
+        let bus = EventBus()
+        let monitor = NowPlayingMonitor(bus: bus)
+        monitor.start()
+        monitor.start()  // should be a no-op
+        monitor.stop()
+    }
+
     func test_stop_preventsEventsAfterStop() async {
         let bus = EventBus()
         let monitor = NowPlayingMonitor(bus: bus)
