@@ -20,6 +20,7 @@
 		2FD171FD3C130EF4696A840F /* HUDTabBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = ED40A21A80185F6F3F658BE2 /* HUDTabBar.swift */; };
 		3602F0B2E6CB892743B2BA1E /* TimerWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 44025F9663C2FCC70465D018 /* TimerWidget.swift */; };
 		386D10A4D733E97670D722E0 /* SettingsViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3ADE9122D66A192E03DE14F /* SettingsViewModel.swift */; };
+		3A20EFF12A333592EB122374 /* CameraWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 480C2576855E1090A77E5969 /* CameraWidgetView.swift */; };
 		3F747CA66D62673353E2753B /* FileShelfWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8CBE304DDC21991F5DB1EBC1 /* FileShelfWidgetView.swift */; };
 		3FDF25A7E0D7C566A1649C64 /* APIKeysView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7C86C55D50EDCB8DBD08655E /* APIKeysView.swift */; };
 		443CE1940A7770D88F8CC281 /* HotkeysView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D4569B7359C21E7F4335655 /* HotkeysView.swift */; };
@@ -45,6 +46,7 @@
 		8E9CD59CE014DD97B041A506 /* HotkeyManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1541E81DA1EB267C622CDC9 /* HotkeyManager.swift */; };
 		92BFE15FB2C21319FFF75C74 /* NotchGeometryProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = D509796E319B664D27774600 /* NotchGeometryProvider.swift */; };
 		93FF5A17DAB542FCB30DE2FC /* TimerWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8F1EE725311CB9DBF903545 /* TimerWidgetView.swift */; };
+		98FD85A338C135ED02842270 /* CameraWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 08D20C179C9DFFB274A31CD7 /* CameraWidget.swift */; };
 		991D0DDB2B3A043EF973188E /* OpenAIProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 725F93A718298B720590E34F /* OpenAIProvider.swift */; };
 		99B49835525704142CA366B4 /* NowPlayingMonitor.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0DB03F89DD53E168921459D /* NowPlayingMonitor.swift */; };
 		99BA07E4E690679F690AC376 /* PromptTemplates.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99AD75FD21DED0ECE37EAEAA /* PromptTemplates.swift */; };
@@ -91,6 +93,7 @@
 		044BB31B4735F5312D5B02F0 /* AIActionWidgetTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIActionWidgetTests.swift; sourceTree = "<group>"; };
 		06A8A382F30EE40B0F4CA163 /* CalendarWidgetTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalendarWidgetTests.swift; sourceTree = "<group>"; };
 		0847BA2FB4E20E7657541EA9 /* WidgetID.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WidgetID.swift; sourceTree = "<group>"; };
+		08D20C179C9DFFB274A31CD7 /* CameraWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraWidget.swift; sourceTree = "<group>"; };
 		0A8B10F8C41D7EA4A670050F /* SystemCalendarProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SystemCalendarProvider.swift; sourceTree = "<group>"; };
 		0D4569B7359C21E7F4335655 /* HotkeysView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HotkeysView.swift; sourceTree = "<group>"; };
 		120E00FDDB830A9AC433A9BA /* HUDHostView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HUDHostView.swift; sourceTree = "<group>"; };
@@ -110,6 +113,7 @@
 		42CE46C9C42E7F7E6E097285 /* AIProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIProvider.swift; sourceTree = "<group>"; };
 		44025F9663C2FCC70465D018 /* TimerWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TimerWidget.swift; sourceTree = "<group>"; };
 		46421C577A29BC13A6784F73 /* Widget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Widget.swift; sourceTree = "<group>"; };
+		480C2576855E1090A77E5969 /* CameraWidgetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CameraWidgetView.swift; sourceTree = "<group>"; };
 		487DD6518B7F29417AC91EA7 /* NotchPillView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchPillView.swift; sourceTree = "<group>"; };
 		4B6E141D1CA93990001EEFA0 /* MediaWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MediaWidget.swift; sourceTree = "<group>"; };
 		4D37FA281A006145D282FC08 /* SecureSettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SecureSettingsStore.swift; sourceTree = "<group>"; };
@@ -168,6 +172,7 @@
 			children = (
 				189E61CD3D3C71670B043913 /* AIAction */,
 				2F42D9E5AAB7A4328C86DF98 /* Calendar */,
+				24B2C2DDF5FAB630710B188C /* Camera */,
 				81AFC33DA398AAB03096B164 /* FileShelf */,
 				3B2C2C792B16994172E8CB50 /* Media */,
 				7641C5560C4C38D77A78CE8F /* Timer */,
@@ -194,6 +199,14 @@
 				4F0EFDCB9BDD53B074F30886 /* AIActionWidget.swift */,
 			);
 			path = AIAction;
+			sourceTree = "<group>";
+		};
+		24B2C2DDF5FAB630710B188C /* Camera */ = {
+			isa = PBXGroup;
+			children = (
+				08D20C179C9DFFB274A31CD7 /* CameraWidget.swift */,
+			);
+			path = Camera;
 			sourceTree = "<group>";
 		};
 		2F42D9E5AAB7A4328C86DF98 /* Calendar */ = {
@@ -237,6 +250,7 @@
 			children = (
 				2D005283689B77833ED3A76D /* AIActionWidgetView.swift */,
 				6280937057C5845EFCB80FF4 /* CalendarWidgetView.swift */,
+				480C2576855E1090A77E5969 /* CameraWidgetView.swift */,
 				8CBE304DDC21991F5DB1EBC1 /* FileShelfWidgetView.swift */,
 				AD5AB927316687F3235B4ACF /* MediaWidgetView.swift */,
 				D8F1EE725311CB9DBF903545 /* TimerWidgetView.swift */,
@@ -536,6 +550,8 @@
 				0D025ED8760670B88190E0CB /* CalendarProviding.swift in Sources */,
 				752932880B455B04CF7C695F /* CalendarWidget.swift in Sources */,
 				5FA4B19094DBA82FE24744FC /* CalendarWidgetView.swift in Sources */,
+				98FD85A338C135ED02842270 /* CameraWidget.swift in Sources */,
+				3A20EFF12A333592EB122374 /* CameraWidgetView.swift in Sources */,
 				2FA9CE16E6EE33C07D7BC639 /* ClaudeProvider.swift in Sources */,
 				F04F181E28870F4A0EF1E0C4 /* DisplayChangeObserver.swift in Sources */,
 				104C9DC58789E5B29B01B6EB /* EventBus.swift in Sources */,

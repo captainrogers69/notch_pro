@@ -30,5 +30,7 @@
     <false/>
     <key>NSCalendarsUsageDescription</key>
     <string>Notch Pro shows your upcoming events in the notch area.</string>
+    <key>NSCameraUsageDescription</key>
+    <string>Notch Pro shows camera status in the HUD.</string>
 </dict>
 </plist>
