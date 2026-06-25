@@ -13,7 +13,7 @@ enum AppEvent: Sendable, Equatable {
 // Placeholder value types — implemented in their respective modules later.
 // Defined here so AppEvent compiles as a closed enum from day one.
 
-enum HotkeyID: String, Sendable, Equatable {
+enum HotkeyID: String, Sendable, Equatable, CaseIterable {
     case aiSummarize
     case aiExplain
     case aiFixGrammar
