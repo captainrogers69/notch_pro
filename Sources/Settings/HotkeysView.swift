@@ -25,8 +25,15 @@ struct HotkeysView: View {
                     Text(row.actionName)
                 }
                 TableColumn("Shortcut") { row in
-                    Text(viewModel.binding(for: row.id).displayString)
-                        .font(.system(.body, design: .monospaced))
+                    HStack(spacing: 4) {
+                        Text(viewModel.binding(for: row.id).displayString)
+                            .font(.system(.body, design: .monospaced))
+                        if viewModel.hotkeyManager.registrationFailures.contains(row.id) {
+                            Image(systemName: "exclamationmark.triangle.fill")
+                                .foregroundColor(.yellow)
+                                .help("Shortcut conflict — another app owns this key combination")
+                        }
+                    }
                 }
             }
             .frame(minHeight: 200)

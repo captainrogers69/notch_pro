@@ -65,4 +65,46 @@ final class HotkeyManagerTests: XCTestCase {
         XCTAssertEqual(HotkeyManager.aiActionID(for: .aiTranslate), .translate)
         XCTAssertEqual(HotkeyManager.aiActionID(for: .aiExplainError), .explainError)
     }
+
+    func test_handleHotkeyFired_validCarbonID_setsExpandedPresentation() async {
+        let bus = EventBus()
+        let appState = AppState()
+        let manager = HotkeyManager(bus: bus, appState: appState, defaults: defaults)
+        manager.handleHotkeyFired(carbonID: HotkeyManager.carbonID(for: .aiSummarize))
+        XCTAssertEqual(appState.hudPresentation, .expanded(.aiAction))
+    }
+
+    func test_handleHotkeyFired_validCarbonID_publishesAIActionRequested() async {
+        let bus = EventBus()
+        let appState = AppState()
+        let manager = HotkeyManager(bus: bus, appState: appState, defaults: defaults)
+        let expectation = XCTestExpectation(description: "aiActionRequested received")
+        var receivedEvent: AppEvent?
+        let task = Task { @MainActor in
+            for await event in bus.subscribe() {
+                if case .aiActionRequested = event {
+                    receivedEvent = event
+                    expectation.fulfill()
+                    break
+                }
+            }
+        }
+        await Task.yield()
+        manager.handleHotkeyFired(carbonID: HotkeyManager.carbonID(for: .aiSummarize))
+        await fulfillment(of: [expectation], timeout: 1.0)
+        task.cancel()
+        if case .aiActionRequested(let actionID, _) = receivedEvent {
+            XCTAssertEqual(actionID, .summarize)
+        } else {
+            XCTFail("Expected .aiActionRequested event")
+        }
+    }
+
+    func test_handleHotkeyFired_unknownCarbonID_doesNothing() {
+        let bus = EventBus()
+        let appState = AppState()
+        let manager = HotkeyManager(bus: bus, appState: appState, defaults: defaults)
+        manager.handleHotkeyFired(carbonID: 999)
+        XCTAssertEqual(appState.hudPresentation, .pill)
+    }
 }

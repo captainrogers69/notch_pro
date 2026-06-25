@@ -35,6 +35,7 @@ final class HotkeyManager {
 
     private var eventHandlerRef: EventHandlerRef?
     private var registeredRefs: [HotkeyID: EventHotKeyRef?] = [:]
+    private(set) var registrationFailures: Set<HotkeyID> = []
 
     init(bus: EventBus, appState: AppState, defaults: UserDefaults = .standard) {
         self.bus = bus
@@ -56,6 +57,7 @@ final class HotkeyManager {
             }
         }
         registeredRefs.removeAll()
+        registrationFailures = []
         if let handler = eventHandlerRef {
             RemoveEventHandler(handler)
             eventHandlerRef = nil
@@ -83,6 +85,7 @@ final class HotkeyManager {
             if let old = registeredRefs[id], let r = old {
                 UnregisterEventHotKey(r)
             }
+            registeredRefs[id] = nil   // clear stale ref before re-register
             register(id)
         }
     }
@@ -158,6 +161,7 @@ final class HotkeyManager {
         if status == noErr {
             registeredRefs[id] = ref
         } else {
+            registrationFailures.insert(id)
             logger.warning("HotkeyManager: failed to register hotkey \(id.rawValue), status=\(status)")
         }
     }
