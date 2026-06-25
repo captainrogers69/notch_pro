@@ -33,6 +33,7 @@
 		6124A0D209CCC55BEF2BCD6D /* ClaudeProviderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 61D3C97E8AA23C5AF5599F66 /* ClaudeProviderTests.swift */; };
 		62E7223655C90231746DF60D /* NotchCoreTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E186BE76AFE1885FCDFC433E /* NotchCoreTests.swift */; };
 		6D3A7E6CDA8E3EEE1093023E /* AppEvent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9EDE9A2B8929CBE0A60003FB /* AppEvent.swift */; };
+		718D77BF2DFB676ABFC1509E /* NowPlayingMonitorTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = E4D68B91B96E631E29172211 /* NowPlayingMonitorTests.swift */; };
 		752932880B455B04CF7C695F /* CalendarWidget.swift in Sources */ = {isa = PBXBuildFile; fileRef = 865447CB9B34999F729D1CA8 /* CalendarWidget.swift */; };
 		7C67BA7046726C591BC83C0C /* OpenAIProviderTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 52B8C8BF71BEEEB569E1E1E7 /* OpenAIProviderTests.swift */; };
 		7D875A8E1EE64611DFABCCE7 /* MediaWidgetTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = BC122F33E6403699C536166D /* MediaWidgetTests.swift */; };
@@ -141,6 +142,7 @@
 		DF63CB878D319DD8C4B7BF3C /* MockURLProtocol.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockURLProtocol.swift; sourceTree = "<group>"; };
 		E186BE76AFE1885FCDFC433E /* NotchCoreTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchCoreTests.swift; sourceTree = "<group>"; };
 		E42045F8CE67FC61E5D581BF /* .gitkeep */ = {isa = PBXFileReference; path = .gitkeep; sourceTree = "<group>"; };
+		E4D68B91B96E631E29172211 /* NowPlayingMonitorTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NowPlayingMonitorTests.swift; sourceTree = "<group>"; };
 		E90FD445A2C5BD338FE780EC /* NotchGeometryProviderTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotchGeometryProviderTests.swift; sourceTree = "<group>"; };
 		ED40A21A80185F6F3F658BE2 /* HUDTabBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HUDTabBar.swift; sourceTree = "<group>"; };
 		F088F68AC7933B256F9FABF2 /* AIProviderID.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AIProviderID.swift; sourceTree = "<group>"; };
@@ -387,6 +389,7 @@
 				06A8A382F30EE40B0F4CA163 /* CalendarWidgetTests.swift */,
 				6DA98A56164CF88690D6A3DC /* FileShelfWidgetTests.swift */,
 				BC122F33E6403699C536166D /* MediaWidgetTests.swift */,
+				E4D68B91B96E631E29172211 /* NowPlayingMonitorTests.swift */,
 			);
 			path = WidgetsTests;
 			sourceTree = "<group>";
@@ -560,6 +563,7 @@
 				62E7223655C90231746DF60D /* NotchCoreTests.swift in Sources */,
 				E97D7FC5E69BDB22D72EE420 /* NotchGeometryProviderTests.swift in Sources */,
 				195162B8E6DD4E652BE1E682 /* NotchWindowControllerTests.swift in Sources */,
+				718D77BF2DFB676ABFC1509E /* NowPlayingMonitorTests.swift in Sources */,
 				7C67BA7046726C591BC83C0C /* OpenAIProviderTests.swift in Sources */,
 				53CC105C5F05DDAAE715FA17 /* PromptTemplatesTests.swift in Sources */,
 				B9A08FC29979E1A27C1DC9C7 /* SecureSettingsStoreTests.swift in Sources */,

@@ -59,8 +59,8 @@ final class NowPlayingMonitor {
 
     private func handleSpotifyNotification(_ notification: Notification) {
         guard let info = notification.userInfo else { return }
-        let title = info["Track Name"] as? String ?? ""
-        let artist = info["Artist Name"] as? String ?? ""
+        let title = info["Name"] as? String ?? ""
+        let artist = info["Artist"] as? String ?? ""
         let state = info["Player State"] as? String ?? ""
         bus.publish(.nowPlayingChanged(NowPlayingInfo(
             title: title,

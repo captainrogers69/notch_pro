@@ -12,10 +12,10 @@ struct AIActionWidgetView: View {
                 idleView
             case .loading(let actionID):
                 loadingView(actionID: actionID)
-            case .result(let actionID, let text):
-                resultView(actionID: actionID, text: text)
-            case .error(let actionID, let error):
-                errorView(actionID: actionID, error: error)
+            case .result(_, let text):
+                resultView(text: text)
+            case .error(_, let error):
+                errorView(error: error)
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -48,7 +48,7 @@ struct AIActionWidgetView: View {
         .padding(14)
     }
 
-    private func resultView(actionID: AIActionID, text: String) -> some View {
+    private func resultView(text: String) -> some View {
         VStack(spacing: 0) {
             ScrollView {
                 Text(text)
@@ -94,7 +94,7 @@ struct AIActionWidgetView: View {
         }
     }
 
-    private func errorView(actionID: AIActionID, error: AIActionError) -> some View {
+    private func errorView(error: AIActionError) -> some View {
         VStack(spacing: 8) {
             Image(systemName: "exclamationmark.triangle.fill")
                 .font(.system(size: 18))
