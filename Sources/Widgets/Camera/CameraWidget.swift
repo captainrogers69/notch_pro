@@ -18,7 +18,14 @@ final class CameraWidget: Widget {
     private(set) var accessStatus: CameraAccessStatus = .unknown
 
     func activate() {
-        refreshStatus()
+        let current = AVCaptureDevice.authorizationStatus(for: .video)
+        if current == .notDetermined {
+            AVCaptureDevice.requestAccess(for: .video) { _ in
+                Task { @MainActor [weak self] in self?.refreshStatus() }
+            }
+        } else {
+            refreshStatus()
+        }
     }
 
     func deactivate() {}
