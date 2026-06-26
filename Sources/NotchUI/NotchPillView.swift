@@ -37,6 +37,15 @@ struct NotchPillView: View {
             .padding(.horizontal, 12)
             .animation(.easeInOut(duration: 0.15), value: isHovered)
         }
+        .clipShape(
+            UnevenRoundedRectangle(
+                topLeadingRadius: appState.notchGeometry.hasPhysicalNotch ? 0 : 10,
+                bottomLeadingRadius: 10,
+                bottomTrailingRadius: 10,
+                topTrailingRadius: appState.notchGeometry.hasPhysicalNotch ? 0 : 10,
+                style: .continuous
+            )
+        )
         .onHover { hovering in isHovered = hovering }
         .onTapGesture {
             withAnimation(.spring(response: 0.3, dampingFraction: 0.75)) {

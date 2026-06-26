@@ -55,10 +55,12 @@ final class NotchWindowController {
         frame.size.height += Self.expandedContentHeight
         panel.setFrame(frame, display: true, animate: true)
         panel.level = .screenSaver
+        panel.hasShadow = true
     }
 
     func collapse(notchGeometry: NotchGeometry) {
         panel.setFrame(notchGeometry.frame, display: true, animate: true)
         panel.level = .screenSaver
+        panel.hasShadow = false
     }
 }

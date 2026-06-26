@@ -18,8 +18,12 @@ struct ExpandedHUDView: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity)
         .background(Color.black)
         .clipShape(
-            RoundedRectangle(
-                cornerRadius: appState.notchGeometry.hasPhysicalNotch ? 0 : 12
+            UnevenRoundedRectangle(
+                topLeadingRadius: appState.notchGeometry.hasPhysicalNotch ? 0 : 16,
+                bottomLeadingRadius: 16,
+                bottomTrailingRadius: 16,
+                topTrailingRadius: appState.notchGeometry.hasPhysicalNotch ? 0 : 16,
+                style: .continuous
             )
         )
     }
