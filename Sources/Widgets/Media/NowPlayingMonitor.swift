@@ -57,16 +57,16 @@ final class NowPlayingMonitor {
     private func queryCurrentState() {
         guard let getInfo = mrGetNowPlayingInfo else { return }
         getInfo(DispatchQueue.main) { [weak self] info in
+            guard let info else { return }
+            let title    = info["kMRMediaRemoteNowPlayingInfoTitle"] as? String ?? ""
+            let artist   = info["kMRMediaRemoteNowPlayingInfoArtist"] as? String ?? ""
+            let rate     = info["kMRMediaRemoteNowPlayingInfoPlaybackRate"] as? Double ?? 0
+            let artwork  = info["kMRMediaRemoteNowPlayingInfoArtworkData"] as? Data
+            let position = info["kMRMediaRemoteNowPlayingInfoElapsedTime"] as? TimeInterval ?? 0
+            let duration = info["kMRMediaRemoteNowPlayingInfoDuration"] as? TimeInterval ?? 0
+            guard !title.isEmpty else { return }
             Task { @MainActor [weak self] in
-                guard let self, let info else { return }
-                let title = info["kMRMediaRemoteNowPlayingInfoTitle"] as? String ?? ""
-                guard !title.isEmpty else { return }
-                let artist   = info["kMRMediaRemoteNowPlayingInfoArtist"] as? String ?? ""
-                let rate     = info["kMRMediaRemoteNowPlayingInfoPlaybackRate"] as? Double ?? 0
-                let artwork  = info["kMRMediaRemoteNowPlayingInfoArtworkData"] as? Data
-                let position = info["kMRMediaRemoteNowPlayingInfoElapsedTime"] as? TimeInterval ?? 0
-                let duration = info["kMRMediaRemoteNowPlayingInfoDuration"] as? TimeInterval ?? 0
-                self.bus.publish(.nowPlayingChanged(NowPlayingInfo(
+                self?.bus.publish(.nowPlayingChanged(NowPlayingInfo(
                     title: title, artist: artist, isPlaying: rate > 0,
                     artworkData: artwork, playbackPosition: position, duration: duration
                 )))
