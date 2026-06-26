@@ -83,8 +83,8 @@ final class TimerWidget: Widget {
 
     var phaseLabel: String {
         switch phase {
-        case .focus: return "Focus (\(round)/1)"
-        case .rest:  return "Rest (\(round)/1)"
+        case .focus: return "Focus"
+        case .rest:  return "Rest"
         }
     }
 }
