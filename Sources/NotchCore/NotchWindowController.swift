@@ -50,7 +50,7 @@ final class NotchWindowController {
     }
 
     func expand(notchGeometry: NotchGeometry) {
-        var frame = notchGeometry.frame
+        var frame = notchGeometry.expandedFrame
         frame.origin.y -= Self.expandedContentHeight
         frame.size.height += Self.expandedContentHeight
         panel.setFrame(frame, display: true, animate: true)

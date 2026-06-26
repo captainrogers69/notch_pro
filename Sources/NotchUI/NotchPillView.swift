@@ -114,7 +114,7 @@ struct NotchPillView: View {
             onSettings: { [appState] in appState.onSettings?() }
         )
         .frame(
-            width: appState.notchGeometry.frame.width,
+            width: appState.notchGeometry.expandedFrame.width,
             height: NotchWindowController.expandedContentHeight + kExpandedNotchHeight
         )
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)

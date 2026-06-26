@@ -25,17 +25,35 @@ final class NotchGeometryProvider {
         screenFrame: NSRect
     ) -> NotchGeometry {
         let height: CGFloat = 48
-        let frame = NSRect(
-            x: screenFrame.minX,
-            y: screenFrame.maxY - height,
-            width: screenFrame.width,
-            height: height
-        )
+        let top = screenFrame.maxY - height
 
-        // hasPhysicalNotch: both auxiliary areas exist AND notch gap is positive
-        if let left, let right, (right.minX - left.maxX) > 0 {
-            return NotchGeometry(frame: frame, hasPhysicalNotch: true)
+        if let left, let right {
+            let notchWidth = right.minX - left.maxX
+            if notchWidth > 0 {
+                // Pill = exact notch cutout
+                let pillFrame = NSRect(x: left.maxX, y: top, width: notchWidth, height: height)
+
+                // Expanded = ~3.5× notch width, clamped to [700, 62% screen], centered on notch
+                let notchCenterX = (left.maxX + right.minX) / 2
+                let maxExpanded = max(screenFrame.width * 0.62, 700)
+                let expandedWidth = max(700, min(notchWidth * 3.5, maxExpanded))
+                let maxExpandedX = max(screenFrame.minX, screenFrame.maxX - expandedWidth)
+                let expandedX = max(screenFrame.minX, min(notchCenterX - expandedWidth / 2, maxExpandedX))
+                let expandedFrame = NSRect(x: expandedX, y: top, width: expandedWidth, height: height)
+
+                return NotchGeometry(frame: pillFrame, expandedFrame: expandedFrame, hasPhysicalNotch: true)
+            }
         }
-        return NotchGeometry(frame: frame, hasPhysicalNotch: false)
+
+        // No physical notch: centered pill + wider expanded, both centered on screen
+        let pillWidth = min(380, screenFrame.width * 0.25)
+        let pillX = screenFrame.midX - pillWidth / 2
+        let pillFrame = NSRect(x: pillX, y: top, width: pillWidth, height: height)
+
+        let expandedWidth = min(max(screenFrame.width * 0.55, 700), 900)
+        let expandedX = screenFrame.midX - expandedWidth / 2
+        let expandedFrame = NSRect(x: expandedX, y: top, width: expandedWidth, height: height)
+
+        return NotchGeometry(frame: pillFrame, expandedFrame: expandedFrame, hasPhysicalNotch: false)
     }
 }
