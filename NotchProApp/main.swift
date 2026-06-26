@@ -83,6 +83,9 @@ final class NotchProApp: NSObject, NSApplicationDelegate {
         )
         let settingsController = SettingsWindowController(viewModel: settingsVM)
         settingsWindowController = settingsController
+        appState.onSettings = { [weak settingsController] in
+            settingsController?.showWindow()
+        }
 
         // Menu bar
         let menuBar = MenuBarController(onSettings: { [weak settingsController] in

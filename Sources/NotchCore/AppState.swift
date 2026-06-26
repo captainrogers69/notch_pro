@@ -21,6 +21,8 @@ final class AppState {
     var timerWidget: TimerWidget?
     var cameraWidget: CameraWidget?
 
+    var onSettings: (() -> Void)?
+
     func update(geometry: NotchGeometry) {
         notchGeometry = geometry
     }

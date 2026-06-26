@@ -111,7 +111,7 @@ struct NotchPillView: View {
                     appState.hudPresentation = .pill
                 }
             },
-            onSettings: { }
+            onSettings: { [appState] in appState.onSettings?() }
         )
         .frame(
             width: appState.notchGeometry.frame.width,
