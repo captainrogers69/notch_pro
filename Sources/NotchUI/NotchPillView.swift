@@ -22,26 +22,32 @@ struct NotchPillView: View {
 
     // MARK: - Pill State
 
+    private var hasActiveTrack: Bool {
+        !(appState.mediaWidget?.currentInfo.title.isEmpty ?? true)
+    }
+
     private var pillContent: some View {
         ZStack {
             Color.black
-            HStack(spacing: 0) {
-                albumArtThumbnail
-                Spacer()
-                if isHovered {
-                    pillControls
-                } else {
-                    MusicVisualizerView(isPlaying: appState.mediaWidget?.currentInfo.isPlaying ?? false)
+            if hasActiveTrack {
+                HStack(spacing: 0) {
+                    albumArtThumbnail
+                    Spacer()
+                    if isHovered {
+                        pillControls
+                    } else {
+                        MusicVisualizerView(isPlaying: appState.mediaWidget?.currentInfo.isPlaying ?? false)
+                    }
                 }
+                .padding(.horizontal, 12)
+                .animation(.easeInOut(duration: 0.15), value: isHovered)
             }
-            .padding(.horizontal, 12)
-            .animation(.easeInOut(duration: 0.15), value: isHovered)
         }
         .clipShape(
             UnevenRoundedRectangle(
                 topLeadingRadius: appState.notchGeometry.hasPhysicalNotch ? 0 : 10,
-                bottomLeadingRadius: 10,
-                bottomTrailingRadius: 10,
+                bottomLeadingRadius: hasActiveTrack ? 10 : 0,
+                bottomTrailingRadius: hasActiveTrack ? 10 : 0,
                 topTrailingRadius: appState.notchGeometry.hasPhysicalNotch ? 0 : 10,
                 style: .continuous
             )
@@ -63,9 +69,8 @@ struct NotchPillView: View {
                 .aspectRatio(contentMode: .fill)
                 .frame(width: 34, height: 34)
                 .clipShape(RoundedRectangle(cornerRadius: 6))
-        } else {
-            Color.clear.frame(width: 34, height: 34)
         }
+        // no fallback — empty space omitted entirely when no artwork
     }
 
     private var pillControls: some View {
